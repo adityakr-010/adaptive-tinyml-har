@@ -1,4 +1,4 @@
-# Resource-Aware Adaptive Inference for TinyML Wearable Systems
+﻿# Compute-Efficient Adaptive Inference for TinyML Wearable Systems
 
 **Embedded AI | TinyML | STM32 | C/C++ | TensorFlow Lite Micro | INT8 Quantization**
 
@@ -17,11 +17,11 @@ Both systems were evaluated on a physical STM32F446RE operating at 180 MHz using
 
 | Metric | Standalone TCN | Adaptive System | Improvement |
 |---|---:|---:|---:|
-| Classification accuracy | 93.89% | 92.84% | −1.05 percentage points |
-| Macro F1-score | 93.86% | 92.47% | −1.39 percentage points |
+| Classification accuracy | 93.89% | 92.84% | âˆ’1.05 percentage points |
+| Macro F1-score | 93.86% | 92.47% | âˆ’1.39 percentage points |
 | Mean inference CPU cycles | 1,935,428 | 871,816 | **54.95% reduction** |
-| Mean inference latency | 10.752 ms | 4.843 ms | **2.22× faster** |
-| Median inference latency | 10.744 ms | 2.269 ms | **4.73× faster** |
+| Mean inference latency | 10.752 ms | 4.843 ms | **2.22Ã— faster** |
+| Median inference latency | 10.744 ms | 2.269 ms | **4.73Ã— faster** |
 | Mean feature extraction cycles | 1,228,755 | 631,849 | **48.58% reduction** |
 | Neural network execution frequency | 100% | 25.38% | **74.62% reduction** |
 | P95 inference latency | 10.841 ms | 12.452 ms | 14.86% increase |
@@ -53,7 +53,7 @@ Extracting expensive features only when required provides an additional **40.65%
 
 All computational and latency measurements were obtained directly from the physical microcontroller. Electrical energy savings were not directly measured.
 
-**[Read the Full Technical Report →](REPORT.md)**
+**[Read the Full Technical Report â†’](REPORT.md)**
 
 ## System Architecture
 
@@ -63,7 +63,7 @@ flowchart TD
         A["Wrist IMU"] --> D["Circular Window Buffer"]
         B["Chest IMU"] --> D
         C["Ankle IMU"] --> D
-        D --> E["200 Samples · 100 Hz"]
+        D --> E["200 Samples Â· 100 Hz"]
     end
 
     subgraph FEATURES["2. Feature Processing"]
@@ -72,13 +72,13 @@ flowchart TD
     end
 
     subgraph INFERENCE["3. Adaptive Inference Engine"]
-        G --> H["Gaussian Prototype Classifier<br/>36 Prototypes · 12 Classes"]
-        H --> I{"Confidence Margin ≥ 41?"}
+        G --> H["Gaussian Prototype Classifier<br/>36 Prototypes Â· 12 Classes"]
+        H --> I{"Confidence Margin â‰¥ 41?"}
 
-        I -->|"Yes · 74.62% of Windows"| J["Early Exit<br/>Gaussian Probabilities"]
+        I -->|"Yes Â· 74.62% of Windows"| J["Early Exit<br/>Gaussian Probabilities"]
 
-        I -->|"No · 25.38% of Windows"| K["Extract 123 Additional Features"]
-        K --> L["Construct 4 × 192 Feature State"]
+        I -->|"No Â· 25.38% of Windows"| K["Extract 123 Additional Features"]
+        K --> L["Construct 4 Ã— 192 Feature State"]
         G --> L
         L --> M["INT8 TCN-48<br/>TensorFlow Lite Micro"]
         M --> N["Neural Network Probabilities"]
@@ -111,7 +111,7 @@ flowchart TD
 
 ![Accuracy and latency](figures/accuracy_latency.svg)
 
-The adaptive architecture achieves 92.84% classification accuracy with a mean inference latency of 4.843 ms, delivering a 2.22× speedup over the standalone TCN while sacrificing only 1.05 percentage points of accuracy.
+The adaptive architecture achieves 92.84% classification accuracy with a mean inference latency of 4.843 ms, delivering a 2.22Ã— speedup over the standalone TCN while sacrificing only 1.05 percentage points of accuracy.
 
 ### CPU Cycle Breakdown
 
@@ -154,8 +154,10 @@ The benchmark commands analyze included hardware recordings; they do not require
 
 The adaptive system improves average latency but increases P95 latency from 10.841 to 12.452 ms. Sitting-to-standing confusion remains a weakness (117 of 388 sitting windows). Electrical energy savings have not been measured.
 
-**[Full technical report](REPORT.md)** · [STM32 setup](README-STM32.md) · [Dependencies](DEPENDENCIES.md) · [License](LICENSE)
+**[Full technical report](REPORT.md)** Â· [STM32 setup](README-STM32.md) Â· [Dependencies](DEPENDENCIES.md) Â· [License](LICENSE)
 
 ## Author
 
 Aditya Kumar
+
+

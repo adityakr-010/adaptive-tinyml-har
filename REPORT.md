@@ -1,4 +1,4 @@
-﻿# Resource-Aware Adaptive Inference for TinyML Wearable Systems
+﻿# Compute-Efficient Adaptive Inference for TinyML Wearable Systems
 
 Aditya Kumar
 
@@ -166,4 +166,6 @@ Run `python scripts/bench.py` and `python scripts/compare_hybrids.py` from the r
 [3] F. J. OrdÃ³Ã±ez and D. Roggen, Deep Convolutional and LSTM Recurrent Neural Networks for Multimodal Wearable Activity Recognition, Sensors, 2016. Related wearable recognition work.
 
 [4] J. Lin et al., MCUNet: Tiny Deep Learning on IoT Devices, NeurIPS, 2020. Related resource-constrained inference work.
+
+
 
