@@ -1,4 +1,4 @@
-﻿# Compute-Efficient Adaptive Inference for TinyML Wearable Systems
+# Compute-Efficient Adaptive Inference for TinyML Wearable Systems
 
 **Embedded AI | TinyML | STM32 | C/C++ | TensorFlow Lite Micro | INT8 Quantization**
 
@@ -63,7 +63,7 @@ flowchart TD
         A["Wrist IMU"] --> D["Circular Window Buffer"]
         B["Chest IMU"] --> D
         C["Ankle IMU"] --> D
-        D --> E["200 Samples Â· 100 Hz"]
+        D --> E["200 Samples · 100 Hz"]
     end
 
     subgraph FEATURES["2. Feature Processing"]
@@ -72,13 +72,13 @@ flowchart TD
     end
 
     subgraph INFERENCE["3. Adaptive Inference Engine"]
-        G --> H["Gaussian Prototype Classifier<br/>36 Prototypes Â· 12 Classes"]
-        H --> I{"Confidence Margin â‰¥ 41?"}
+        G --> H["Gaussian Prototype Classifier<br/>36 Prototypes · 12 Classes"]
+        H --> I{"Confidence Margin ≥ 41?"}
 
-        I -->|"Yes Â· 74.62% of Windows"| J["Early Exit<br/>Gaussian Probabilities"]
+        I -->|"Yes · 74.62% of Windows"| J["Early Exit<br/>Gaussian Probabilities"]
 
-        I -->|"No Â· 25.38% of Windows"| K["Extract 123 Additional Features"]
-        K --> L["Construct 4 Ã— 192 Feature State"]
+        I -->|"No · 25.38% of Windows"| K["Extract 123 Additional Features"]
+        K --> L["Construct 4 × 192 Feature State"]
         G --> L
         L --> M["INT8 TCN-48<br/>TensorFlow Lite Micro"]
         M --> N["Neural Network Probabilities"]
@@ -111,7 +111,7 @@ flowchart TD
 
 ![Accuracy and latency](figures/accuracy_latency.svg)
 
-The adaptive architecture achieves 92.84% classification accuracy with a mean inference latency of 4.843 ms, delivering a 2.22Ã— speedup over the standalone TCN while sacrificing only 1.05 percentage points of accuracy.
+The adaptive architecture achieves 92.84% classification accuracy with a mean inference latency of 4.843 ms, delivering a 2.22× speedup over the standalone TCN while sacrificing only 1.05 percentage points of accuracy.
 
 ### CPU Cycle Breakdown
 

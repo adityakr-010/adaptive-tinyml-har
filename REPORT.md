@@ -1,4 +1,4 @@
-﻿# Compute-Efficient Adaptive Inference for TinyML Wearable Systems
+# Compute-Efficient Adaptive Inference for TinyML Wearable Systems
 
 Aditya Kumar
 
@@ -47,7 +47,7 @@ Early development explored classical classifiers and lightweight neural architec
 |---|---:|---:|
 | TCN-48 | 94.04% | 53.66 KiB |
 | Residual CNN-64 | 93.90% | 79.16 KiB |
-| Hybrid TCN-GRU-32 | 92.35% | â€” |
+| Hybrid TCN-GRU-32 | 92.35% | — |
 
 The TCN-48 was selected for its accuracy and compact footprint. Training experiments included knowledge distillation, subject-balanced training and supervised contrastive learning. The combined training configuration reached 94.28% development accuracy (94.07% macro F1); distillation alone reached 94.17%. INT8 quantization and TensorFlow Lite Micro enable deployment. Development evidence is retained under `models/evidence/`; exported models for seeds 17 and 43 are included. The final benchmark is reported separately below.
 
