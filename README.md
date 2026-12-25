@@ -54,7 +54,6 @@ Extracting expensive features only when required provides an additional **40.65%
 All computational and latency measurements were obtained directly from the physical microcontroller. Electrical energy savings were not directly measured.
 
 **[Read the Full Technical Report →](REPORT.md)**
-Read full Technical Report here : [Technical Report](REPORT.md)
 
 ## System Architecture
 
