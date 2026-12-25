@@ -17,8 +17,8 @@ Both systems were evaluated on a physical STM32F446RE operating at 180 MHz using
 
 | Metric | Standalone TCN | Adaptive System | Improvement |
 |---|---:|---:|---:|
-| Classification accuracy | 93.89% | 92.84% | âˆ’1.05 percentage points |
-| Macro F1-score | 93.86% | 92.47% | âˆ’1.39 percentage points |
+| Classification accuracy | 93.89% | 92.84% | - 1.05 percentage points |
+| Macro F1-score | 93.86% | 92.47% | - 1.39 percentage points |
 | Mean inference CPU cycles | 1,935,428 | 871,816 | **54.95% reduction** |
 | Mean inference latency | 10.752 ms | 4.843 ms | **2.22Ã— faster** |
 | Median inference latency | 10.744 ms | 2.269 ms | **4.73Ã— faster** |
