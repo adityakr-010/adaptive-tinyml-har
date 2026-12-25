@@ -12,6 +12,8 @@ A lightweight Gaussian classifier handles confident predictions, while uncertain
 
 The system recognizes 12 human activities using the PAMAP2 dataset and runs on a physical STM32F446RE microcontroller.
 
+Read full Technical Report here : [Technical Report](REPORT.md)
+
 ## System Architecture
 
 ![Architecture](figures/architecture.svg)
