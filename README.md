@@ -8,21 +8,51 @@ A human activity recognition system deployed on STM32F446RE that combines Gaussi
 
 ## Key Results
 
+The proposed adaptive inference system was evaluated against a conventional INT8 Temporal Convolutional Network (TCN-48) that performs complete feature extraction and neural network inference for every sensor window.
+
+The adaptive system instead uses a lightweight Gaussian prototype classifier for confident predictions, executing the neural network and extracting additional features only when necessary.
+
+Both systems were evaluated on a physical STM32F446RE operating at 180 MHz using the same 5,011 subject-independent PAMAP2 validation windows.
+
+### Performance Comparison
+
+| Metric | Standalone TCN | Adaptive System | Improvement |
+|---|---:|---:|---:|
+| Classification accuracy | 93.89% | 92.84% | −1.05 percentage points |
+| Macro F1-score | 93.86% | 92.47% | −1.39 percentage points |
+| Mean inference CPU cycles | 1,935,428 | 871,816 | **54.95% reduction** |
+| Mean inference latency | 10.752 ms | 4.843 ms | **2.22× faster** |
+| Median inference latency | 10.744 ms | 2.269 ms | **4.73× faster** |
+| Mean feature extraction cycles | 1,228,755 | 631,849 | **48.58% reduction** |
+| Neural network execution frequency | 100% | 25.38% | **74.62% reduction** |
+| P95 inference latency | 10.841 ms | 12.452 ms | 14.86% increase |
+| Static SRAM usage | 57.68 KiB | 57.68 KiB | Unchanged |
+
+The adaptive system eliminates more than half of the average inference computation while sacrificing only 1.05 percentage points of classification accuracy.
+
+### Adaptive Inference Effectiveness
+
 | Metric | Result |
 |---|---:|
-| Hardware validation accuracy | **92.84%** |
-| Inference CPU cycle reduction | **54.95%** |
-| Net cycle reduction including buffering | 51.63% |
-| Feature extraction cycle reduction | 48.58% |
-| Neural network execution reduction | 74.62% |
-| Early-exit accuracy | 95.96% |
-| Mean inference latency | 4.843 ms |
-| Median inference latency | 2.269 ms |
-| Combined classifier storage | 57.53 KiB |
-| Prediction agreement with full-feature hybrid | 100% |
+| Windows classified without neural network execution | 74.62% |
+| Accuracy of predictions handled by the lightweight classifier | 95.96% |
+| CPU cycle reduction including sensor window buffering | 51.63% |
+| Combined Gaussian and TCN classifier storage | 57.53 KiB |
 
-Reductions are relative to the standalone TCN. Measurements use 5,011 subject-independent validation windows replayed on the physical MCU at 180 MHz.
+### Impact of Deferred Feature Extraction
 
+To isolate the contribution of deferred feature extraction, two hybrid configurations were evaluated using the same confidence-based routing mechanism.
+
+| Metric | Full-Feature Hybrid | Adaptive Hybrid |
+|---|---:|---:|
+| Classification accuracy | 92.84% | 92.84% |
+| Mean CPU cycles | 1,468,975 | 871,816 |
+| Mean inference latency | 8.161 ms | 4.843 ms |
+| Prediction agreement | 100% | 100% |
+
+Extracting expensive features only when required provides an additional **40.65% reduction in CPU cycles** compared with conventional hybrid routing, without changing a single final prediction or confidence margin across all 5,011 evaluated windows.
+
+All computational and latency measurements were obtained directly from the physical microcontroller. Electrical energy savings were not directly measured.
 Read full Technical Report here : [Technical Report](REPORT.md)
 
 ## System Architecture
