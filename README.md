@@ -52,8 +52,9 @@ To isolate the contribution of deferred feature extraction, two hybrid configura
 Extracting expensive features only when required provides an additional **40.65% reduction in CPU cycles** compared with conventional hybrid routing, without changing a single final prediction or confidence margin across all 5,011 evaluated windows.
 
 All computational and latency measurements were obtained directly from the physical microcontroller. Electrical energy savings were not directly measured.
-Read full Technical 
-Report here : [Technical Report](REPORT.md)
+
+**[Read the Full Technical Report →](REPORT.md)**
+Read full Technical Report here : [Technical Report](REPORT.md)
 
 ## System Architecture
 
