@@ -1,5 +1,10 @@
 # Compute-Efficient Adaptive Inference for TinyML Wearable Systems
 
+[![CI](https://github.com/adityakr-010/adaptive-tinyml-har/actions/workflows/ci.yml/badge.svg)](https://github.com/adityakr-010/adaptive-tinyml-har/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Target MCU](https://img.shields.io/badge/Target-STM32F446RE-blue.svg)
+
+
 **Embedded AI | TinyML | STM32 | C/C++ | TensorFlow Lite Micro | INT8 Quantization**
 
 A human activity recognition system deployed on STM32F446RE that combines Gaussian prototype classification with an INT8 TCN-48, confidence-based routing and deferred feature extraction.
