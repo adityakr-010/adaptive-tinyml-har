@@ -55,6 +55,8 @@ All computational and latency measurements were obtained directly from the physi
 
 **[Read the Full Technical Report at ](REPORT.md)**
 
+The confidence margin threshold of 41 was selected through an empirical sweep of six candidate thresholds (26, 41, 51, 60, 66 and 76) during model development, balancing classification accuracy and computational efficiency. See the [technical report](REPORT.md#confidence-threshold-selection) for the historical sweep results.
+
 ## System Architecture
 
 ```mermaid

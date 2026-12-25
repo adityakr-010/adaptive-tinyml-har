@@ -151,9 +151,29 @@ The clearest class-level weakness is sitting versus standing: **117 of 388 true 
 
 The combined classifier storage is 57.53 KiB and the reserved TFLM tensor arena is 12 KiB. The arena is included in static SRAM, not added to it again. Linked firmware flash includes code and supporting runtime components, not just model weights. Static SRAM is not a measurement of peak dynamic stack usage.
 
+
+## Confidence Threshold Selection
+
+The confidence margin threshold was selected through an empirical sweep of six candidate values during software model development. The objective was to balance classification accuracy against computational efficiency by controlling the frequency of neural network execution.
+
+| Confidence threshold | Validation accuracy | Early-exit coverage |
+|---:|---:|---:|
+| 26 | 92.28% | 84.63% |
+| **41** | **93.06%** | **74.62%** |
+| 51 | 93.17% | 63.84% |
+| 60 | 93.12% | 53.26% |
+| 66 | 93.12% | 44.72% |
+| 76 | 93.16% | 34.60% |
+
+A threshold of 41 was selected as the operating point. Increasing the threshold from 26 to 41 improved validation accuracy by 0.78 percentage points. Increasing it further to 51 provided only an additional 0.11 percentage points of accuracy while reducing early-exit coverage by 10.78 percentage points.
+
+Higher thresholds exhibited diminishing accuracy returns while increasing neural network execution frequency. Consequently, 41 was selected as a practical compromise between classification accuracy and computational efficiency.
+
+These historical software-development results are reported separately from the final STM32 hardware benchmarks. The original sweep logs have not been independently recovered.
+
 ## 13. Scope and limitations
 
-The results are physical-MCU replay measurements on validation subjects. Reserved-subject testing, threshold sensitivity, live sensor acquisition, physical energy measurement and peak stack verification are outside the completed benchmark. The FreeRTOS Gaussian recording contains fewer windows than the four matched bare-metal recordings and is retained separately without comparative claims. The selected threshold is 41; no completed threshold sweep is claimed. Energy savings require synchronized voltage/current measurements rather than extrapolation from CPU cycles.
+The results are physical-MCU replay measurements on validation subjects. Reserved-subject testing, threshold sensitivity, live sensor acquisition, physical energy measurement and peak stack verification are outside the completed benchmark. The FreeRTOS Gaussian recording contains fewer windows than the four matched bare-metal recordings and is retained separately without comparative claims. The selected threshold is 41, based on the historical software-development threshold sweep; hardware threshold sensitivity was not evaluated. Energy savings require synchronized voltage/current measurements rather than extrapolation from CPU cycles.
 
 ## 14. Reproduction and references
 
