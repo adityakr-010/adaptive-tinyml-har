@@ -1,6 +1,6 @@
 #include <stdint.h>
 #include <string.h>
-#include "../window.h"
+#include "window.h"
 #define REG(a) (*(volatile uint32_t*)(a))
 #define SR REG(0x40004400)
 #define DR REG(0x40004404)

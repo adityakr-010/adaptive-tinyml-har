@@ -155,7 +155,9 @@ The benchmark commands analyze included hardware recordings; they do not require
 - `stm32/`: bare-metal and FreeRTOS firmware.
 - `dataset/`: dataset acquisition utilities.
 - `figures/`: architecture and benchmark plots.
-- Root C/C++ files: feature extraction, inference engine and window buffering.
+- `src/`: feature extraction, inference engine and window buffering.
+- `src/generated/`: generated model arrays.
+- `tests/`: native streaming tests.
 
 ## Evaluation scope
 

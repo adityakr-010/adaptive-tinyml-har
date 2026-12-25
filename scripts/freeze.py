@@ -15,5 +15,5 @@ for seed in (17,43):
    if not np.array_equal(t.shape,d['shape']):changes[kind+str(seed)][i]=[t.shape.tolist(),d['shape'].tolist()];t.shape=d['shape']
    t.shapeSignature=None
   b=flatbuffers.Builder(0);b.Finish(m.Pack(b),b'TFL3')
-  Path(f'{kind}_{seed}.cc').write_text('alignas(16) extern const unsigned char model_data[]={'+','.join(map(str,b.Output()))+'};\n')
+  Path(f'src/generated/{kind}_{seed}.cc').write_text('alignas(16) extern const unsigned char model_data[]={'+','.join(map(str,b.Output()))+'};\n')
 Path('results/shape_changes.json').write_text(json.dumps(changes,indent=2))

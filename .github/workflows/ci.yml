@@ -1,4 +1,4 @@
-﻿name: Host Verification
+name: Host Verification
 
 on:
   push:
@@ -28,13 +28,13 @@ jobs:
         run: python -m pip install -r requirements.txt
 
       - name: Configure native build
-        run: cmake -S . -B build/host -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S . -B build/host-check -DCMAKE_BUILD_TYPE=Release
 
       - name: Compile native targets
-        run: cmake --build build/host --parallel
+        run: cmake --build build/host-check --parallel
 
       - name: Run CTest
-        run: ctest --test-dir build/host --output-on-failure
+        run: ctest --test-dir build/host-check --output-on-failure
 
       - name: Verify golden reference
         run: python scripts/test_golden.py
