@@ -78,4 +78,4 @@ The adaptive system improves average latency but increases P95 latency from 10.8
 
 ## Author
 
-Aditya Kumar — Embedded Systems | Embedded AI | TinyML | Edge Computing
+Aditya Kumar
