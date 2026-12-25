@@ -17,7 +17,7 @@ def macro_f1(y_true, y_pred):
 
 p = argparse.ArgumentParser()
 for k in ('gaussian', 'full', 'fullfeatures', 'adaptive'):
-    p.add_argument('--' + k, required=True)
+    p.add_argument('--' + k, default=f"results/{k}_validation.csv")
 ds = {k: pd.read_csv(f) for k, f in vars(p.parse_args()).items()}
 ref = ds['full']
 ref_total_cycles = ref.cycles.sum() + 100 * ref.buffer_cycles.sum()

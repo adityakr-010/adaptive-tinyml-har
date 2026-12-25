@@ -26,7 +26,7 @@ for sid in (105,107):
      s,b=di['quantization'];it.set_tensor(di['index'],np.rint(state[None]/s+b).clip(-128,127).astype('int8'));it.invoke();s,b=do['quantization'];pred=softmax((it.get_tensor(do['index'])[0].astype('f')-b)*s)
     results[n].append(pred)
    flags.append(flag);truth.append(np.searchsorted(cls,z['activity_id'][ix]));resets.append(reset)
-np.savez_compressed('golden.npz',x=np.stack([e[0] for e in gold]),margin=[e[2] for e in gold],fallback=[e[1] for e in gold],state=np.stack([e[3] for e in gold]))
+np.savez_compressed('results/golden.npz',x=np.stack([e[0] for e in gold]),margin=[e[2] for e in gold],fallback=[e[1] for e in gold],state=np.stack([e[3] for e in gold]))
 out={}
 for n,seed in enumerate(seeds):
  probs=np.array(results[n]);ref=refs[n];prior=np.ones(12)/12;pred=[]
@@ -34,7 +34,7 @@ for n,seed in enumerate(seeds):
   if r:prior.fill(1/12)
   prior=v*(.9*prior+.1/12);prior/=prior.sum();pred.append(prior.argmax())
  out[seed]=dict(windows=len(pred),accuracy=np.mean(np.array(pred)==truth),fallback=int(sum(flags)),route_mismatches=int(np.sum(ref['fallback']!=flags)),unfiltered_class_mismatches=int(np.sum(probs.argmax(1)!=ref['prob'].argmax(1))),max_probability_difference=float(abs(probs-ref['prob']).max()))
-Path('verification.json').write_text(json.dumps(out,indent=2));print(out)
+Path('results/verification.json').write_text(json.dumps(out,indent=2));print(out)
 for seed in seeds:
  assert out[seed]['route_mismatches']==out[seed]['unfiltered_class_mismatches']==0
  assert abs(out[seed]['accuracy']-json.loads((p/f'adaptive_fallback/seed_{seed}/result.json').read_text())['accuracy'])<1e-12

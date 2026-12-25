@@ -1,8 +1,8 @@
 import pandas as pd
 import numpy as np
 
-a = pd.read_csv("fullfeatures_validation.csv")
-b = pd.read_csv("adaptive_validation.csv")
+a = pd.read_csv("results/fullfeatures_validation.csv")
+b = pd.read_csv("results/adaptive_validation.csv")
 
 keys = ["file", "sequence"]
 
@@ -38,4 +38,5 @@ if "margin_full" in m.columns:
     print("Mean margin difference:", diff.mean())
     print("Maximum margin difference:", diff.max())
 
-m.loc[~same].to_csv("hybrid_disagreements.csv", index=False)
+if not same.all():
+    m.loc[~same].to_csv("results/hybrid_disagreements.csv", index=False)

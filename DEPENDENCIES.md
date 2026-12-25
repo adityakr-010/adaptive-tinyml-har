@@ -31,3 +31,9 @@ PAMAP2 Physical Activity Monitoring Dataset.
 DOI: 10.24432/C5NW2H
 
 The complete raw dataset is not included in this repository.
+
+## License scope and local builds
+
+The root MIT license applies to original project software and documentation only. Third-party code, data and models remain subject to their applicable terms. FreeRTOS copyright notices are retained in its source headers.
+
+The ignored `deps/` bundle is not present in a fresh clone. `restore.sh` is a local restoration utility, not a dependency downloader. For firmware builds, supply the pinned TFLM source, FlatBuffers headers and matching host/Cortex-M4 static libraries at the paths required by `build.sh` and `host-build.sh`. The exact FlatBuffers revision and clean firmware build have not been independently verified. Benchmark analysis and native C tests do not require these dependencies.

@@ -16,4 +16,4 @@ for seed in (17,43):
    t.shapeSignature=None
   b=flatbuffers.Builder(0);b.Finish(m.Pack(b),b'TFL3')
   Path(f'{kind}_{seed}.cc').write_text('alignas(16) extern const unsigned char model_data[]={'+','.join(map(str,b.Output()))+'};\n')
-Path('shape_changes.json').write_text(json.dumps(changes,indent=2))
+Path('results/shape_changes.json').write_text(json.dumps(changes,indent=2))

@@ -1,6 +1,6 @@
 from pathlib import Path
 import hashlib,json,numpy as np
-p=Path(__file__).resolve().parent;m=p/'models'
+p=Path(__file__).resolve().parents[1];m=p/'models'
 for k,v in json.loads((m/'SHA256.json').read_text()).items():assert hashlib.sha256((m/k).read_bytes()).hexdigest()==v,k
 g=np.load(m/'gaussian_23.npz');n=np.load(m/'preprocessing.npz')
 def export(f,name,ar,t):

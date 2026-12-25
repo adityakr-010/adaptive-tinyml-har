@@ -54,3 +54,7 @@ Thumbs.db
 /verified_github_figures.zip
 /verified_figures/
 
+
+/results/replay*.csv
+/results/hybrid_disagreements.csv
+/dataset/datasets/

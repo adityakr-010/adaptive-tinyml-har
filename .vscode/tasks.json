@@ -45,7 +45,7 @@
       "type": "process",
       "command": "python",
       "args": [
-        "stream.py",
+        "scripts/stream.py",
         "--port",
         "${input:serialPort}",
         "--realtime"

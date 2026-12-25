@@ -9,7 +9,7 @@ def main():
  a=argparse.ArgumentParser()
  a.add_argument('--port',required=True)
  a.add_argument('--records',nargs='+',default=['sample/subject105_excerpt.dat'])
- a.add_argument('--csv',default='results.csv')
+ a.add_argument('--csv',default='results/replay.csv')
  a.add_argument('--realtime',action='store_true')
  a.add_argument('--clock-hz',type=int,default=180000000,help='Configured MCU SYSCLK in Hz (overridden if boot R,<arena>,<hz> is received)')
  v=a.parse_args()

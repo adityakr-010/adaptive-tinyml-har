@@ -1,73 +1,168 @@
-# PAMAP2 Adaptive TinyML on STM32F446RE (180 MHz Optimised)
+# Resource-Aware Adaptive Inference for TinyML Wearable Systems
 
-## Overview & Numerical Correctness (Phase 1)
+Aditya Kumar
 
-Replaying `sample/subject105_excerpt.dat` (4,000 rows, 39 windows at 100 Hz, 200-sample window / 100-sample hop) through the original Python reference (`models/pipeline_source_excerpts.py`) and the C/TFLM firmware produces **100% identical** margins, routing decisions, and predictions:
-- **Windows 0–7** (`106.49 s – 113.49 s`): Gaussian margins `104..65` (≥ 41) route to the Gaussian classifier (`3` = standing).
-- **Windows 8–10** (`114.49 s – 116.49 s`): Gaussian margins `23, 22, 23` (< 41) trigger the INT8 TCN fallback; the Bayesian smoother (`alpha = 0.9`) holds class `3` across the transition.
-- **Windows 11–38** (`117.49 s – 144.49 s`): Gaussian margins `49..60` (≥ 41) predict `1` (`lying`), matching ground truth across all 28 remaining windows.
+## 1. Overview and objective
 
-## Clock & UART Configuration (Phase 2)
+Wearable activity recognition requires repeated inference under constrained memory and computational budgets. This project investigates whether a low-cost classifier can handle easy windows while reserving neural inference and expensive signal descriptors for ambiguous windows. The deployed system combines a Gaussian radial-basis prototype classifier and an INT8 temporal convolutional network (TCN) on an STM32F446RE. On 5,011 validation windows, it achieves 92.84% accuracy and 54.95% fewer inference cycles than the standalone TCN. Cycle savings are a computational result, not a direct measurement of electrical energy.
 
-`stm32/main.c` configures the STM32F446RE to **180 MHz** from the 16 MHz HSI oscillator:
-- **Voltage scaling & Over-drive**: `PWR_CR.VOS = 3` (Scale 1), `ODEN = 1` → `ODRDY`, `ODSWEN = 1` → `ODSWRDY`.
-- **PLL**: `PLLM = 8` (2 MHz VCO input), `PLLN = 180` (360 MHz VCO), `PLLP = 2` (180 MHz SYSCLK), `PLLQ = 8` (45 MHz).
-- **Flash**: `FLASH_ACR = 0x705` (5 wait states, prefetch, I-cache, and D-cache enabled).
-- **Bus clocks**: `HCLK = 180 MHz` (`/1`), `PCLK1 = 45 MHz` (`/4`), `PCLK2 = 90 MHz` (`/2`).
-- **USART2**: `BRR = 98` at `PCLK1 = 45 MHz` → **459,184 baud** (`-0.35%` error vs 460,800 nominal).
-- **Boot & DWT**: On boot, firmware transmits `R,<arena_bytes>,<sysclk_hz>` (e.g. `R,8400,180000000`). `stream.py` auto-detects `sysclk_hz` and converts DWT cycles (`CY`) to milliseconds (`cycles / (sysclk_hz / 1000)`).
+## 2. Dataset and experimental protocol
 
-## Optimisations Applied (Phases 3 & 4)
+PAMAP2 [1] contains multisensor recordings of physical activities. The selected configuration uses 100 Hz sampling, two-second windows (200 samples), and a one-second hop (100 samples). The input comprises 40 channels, including heart rate and measurements from wrist, chest and ankle sensor units. The 12 activity codes are 1, 2, 3, 4, 5, 6, 7, 12, 13, 16, 17 and 24: lying, sitting, standing, walking, running, cycling, Nordic walking, ascending stairs, descending stairs, vacuum cleaning, ironing and rope jumping.
 
-The original ~19.4M `deferred_cycles` bottleneck came from:
-1. **Naive $O(N^2)$ DFT in software `double` precision** (135,000+ inner iterations of `__aeabi_d*` software emulation + `% 200` indexing). Replaced by a **200-point mixed-radix Real FFT (`200 = 2 × 4 × 5 × 5`)** in single-precision hardware `float`.
-2. **Duplicate waveform, gravity, mean, and variance computations** between cheap (`stages[0]`) and deferred (`stages[2]`) passes. Shared via `fcache`.
-3. **Full 200-sample `sqrtf` recomputation per hop**. Replaced by an **incremental 100-sample half-window cache** (`acc_norm`, `gyr_norm`, `acc_sum`, `hr_sum`, `temp_sum`) with zero per-sample overhead in `push_sample()`.
-4. **`qsort` function-pointer overhead** for quantiles. Replaced by inline **Shell sort** on a static scratch buffer (reducing stack usage from 1,832 B to < 256 B).
-5. **Ring-buffer `% 200` indexing** and `double` arithmetic in `route()`. Replaced by two-span linear pointer loops and single-precision `float`.
-6. **Compiler flags**: `-O3 -fno-math-errno` (enabling hardware `vsqrt.f32` instructions).
+| Partition | Subjects |
+|---|---|
+| Training | 101, 103, 104, 106, 109 |
+| Validation | 105, 107 |
+| Reserved test | 102, 108 |
 
-## Building Firmware (ARM & Host)
+The partition is subject-independent; the final reported hardware results are validation results, not reserved-test or completed leave-one-subject-out results. Validation informed model selection. Missing values are handled before feature extraction; the replay program segments activity bouts and the firmware maintains the streaming window. The model configuration is recorded in `models/manifest.json`.
 
-> **Note:** Pre-built binaries under `build/` from the original archive must be rebuilt locally with GNU Arm Embedded (`arm-none-eabi-gcc`) to include the 180 MHz and `pipeline.c` optimisations before flashing to hardware.
+## 3. Feature representation
 
-On Linux/WSL/macOS with `arm-none-eabi-gcc` on `PATH`:
-```sh
-export MICRO_ROOT="$PWD/local-tflm"
-./restore.sh
-./build.sh
-./host-build.sh
+Each sensor site contributes 64 descriptors, of which 23 are inexpensive and 41 are deferred candidates. Across three sites this yields 192 descriptors, partitioned into 69 inexpensive and 123 expensive descriptors. Statistical and spectral features are normalized using exported preprocessing parameters. The firmware applies a signed logarithmic transform followed by standardization and clipping:
+
+```math
+z_j=\operatorname{clip}\left(\frac{\operatorname{sign}(x_j)\log(1+|x_j|)-\mu_j}{\sigma_j},-6,6\right).
 ```
 
-## Flashing & Benchmarking on Physical STM32F446RE (Phase 5)
+Four temporal scales are maintained with coefficients 0, 0.5, 0.85 and 0.96:
 
-Flash any of the four modes (`0`: Gaussian-only, `1`: Full TCN, `2`: Full-features + routing, `3`: Adaptive deferred) using OpenOCD:
-```powershell
-# Mode 3 — Adaptive deferred (default)
-openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program build/bare-17-3/fw.elf verify reset exit"
-python stream.py --port COM21 --csv adaptive.csv
-
-# Mode 0 — Gaussian-only
-openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program build/bare-17-0/fw.elf verify reset exit"
-python stream.py --port COM21 --csv gaussian.csv
-
-# Mode 1 — Standalone Full TCN
-openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program build/bare-17-1/fw.elf verify reset exit"
-python stream.py --port COM21 --csv full.csv
-
-# Mode 2 — Full features + routing
-openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program build/bare-17-2/fw.elf verify reset exit"
-python stream.py --port COM21 --csv fullfeatures.csv
+```math
+s_{h,j}(t)=\alpha_h s_{h,j}(t-1)+(1-\alpha_h)z_j(t).
 ```
 
-Compare all four modes (including net adaptive cycle savings accounting for continuous `buffer_cycles` maintenance):
-```sh
-python bench.py --gaussian gaussian.csv --full full.csv --fullfeatures fullfeatures.csv --adaptive adaptive.csv
+The Gaussian input uses the mean of the current and first EMA rows for the 69 inexpensive features. The logical neural input is four rows of 192 features (768 elements). In the hybrid fallback, expensive features are current-window values repeated across all four rows; inexpensive features retain their temporal histories. The standalone TCN instead uses full EMA histories.
+
+## 4. Classifier development
+
+Early development explored classical classifiers and lightweight neural architectures. These development-stage numbers are not interchangeable with final MCU results.
+
+| Classical approach | Development accuracy |
+|---|---:|
+| Random forest (20 trees) | 89.66% |
+| Gaussian prototype classifier | 90.68% |
+
+| Neural architecture | Development accuracy | Model storage |
+|---|---:|---:|
+| TCN-48 | 94.04% | 53.66 KiB |
+| Residual CNN-64 | 93.90% | 79.16 KiB |
+| Hybrid TCN-GRU-32 | 92.35% | — |
+
+The TCN-48 was selected for its accuracy and compact footprint. Training experiments included knowledge distillation, subject-balanced training and supervised contrastive learning. The combined training configuration reached 94.28% development accuracy (94.07% macro F1); distillation alone reached 94.17%. INT8 quantization and TensorFlow Lite Micro enable deployment. Development evidence is retained under `models/evidence/`; exported models for seeds 17 and 43 are included. The final benchmark is reported separately below.
+
+## 5. Gaussian routing mathematics
+
+The cheap input is quantized to signed integers. For each of 36 prototypes, the firmware computes squared Euclidean distance and a Gaussian radial-basis response:
+
+```math
+d_k=\sum_{j=1}^{69}(q_j-c_{kj})^2,\qquad r_k=\exp(-d_k/b).
 ```
 
-Verify Python reference equivalence & host profiling:
-```sh
-python test_window.c   # or ./test_window
-python test_golden.py
-python profile_pipeline.py
+Class scores combine the responses using learned weights and biases (with exported weight scaling):
+
+```math
+s_c=\beta_c+\lambda\sum_{k=1}^{36}w_{kc}r_k.
 ```
+
+The scores are multiplied by 128, rounded and saturated to signed INT8. The routing margin is the difference between the two largest quantized scores. The Gaussian probability distribution is obtained by softmax of the quantized scores divided by 16. A margin of at least 41 accepts the Gaussian path; a lower margin invokes the TCN. This margin is a routing score, not a calibrated probability of correctness.
+
+## 6. Adaptive inference and deferred computation
+
+![System architecture](figures/architecture.svg)
+
+The four evaluated modes isolate the contribution of routing and deferred extraction:
+
+| Mode | Feature computation | Classifier |
+|---|---|---|
+| 0 | Cheap only | Gaussian |
+| 1 | All features, full temporal histories | TCN |
+| 2 | All features upfront | Gaussian or TCN |
+| 3 | Cheap first, expensive only on fallback | Gaussian or TCN |
+
+Both hybrid modes use the same fallback feature representation. The distinction is when the expensive descriptors are computed. This avoids attributing changes in the neural input representation to deferred computation alone.
+
+The selected probability vector is temporally smoothed using the previous normalized class distribution:
+
+```math
+u_c(t)=p_c(t)\left(0.9\pi_c(t-1)+\frac{0.1}{12}\right),\qquad \pi_c(t)=\frac{u_c(t)}{\sum_i u_i(t)}.
+```
+
+The initial prior is uniform. The final label is the maximum posterior class. This reduces isolated changes but can delay recognition of transitions.
+
+## 7. Embedded implementation
+
+The NUCLEO-F446RE uses an ARM Cortex-M4F at 180 MHz, 512 KiB flash and 128 KiB SRAM. The firmware receives UART packets containing raw samples, sequence numbers, timestamps and CRC32. It performs missing-value handling, circular buffering, feature extraction, routing, TFLM inference and smoothing on the MCU. ARM DWT counters measure processing stages. The UART replay host supplies prerecorded data; its scheduling and sample waiting time are not included in inference latency.
+
+The optimized feature pipeline replaces a costly direct spectral calculation with a 200-point mixed-radix FFT, shares intermediate calculations across cheap and deferred passes, caches half-window computations, uses an inline Shell sort for quantiles, and reduces modulo indexing and software double-precision operations. The firmware uses single-precision arithmetic where appropriate and compiler optimization. Bare-metal and FreeRTOS implementations are included; the latter uses interrupt-driven receive and task-based processing/reporting. Comparative results below use bare-metal runs only.
+
+## 8. Hardware results
+
+All four configurations use the same 5,011 validation windows at 180 MHz.
+
+| Metric | Gaussian | Standalone TCN | Full-feature hybrid | Adaptive hybrid |
+|---|---:|---:|---:|---:|
+| Accuracy (%) | 88.57 | 93.89 | 92.84 | 92.84 |
+| Macro F1 (%) | 87.98 | 93.86 | 92.47 | 92.47 |
+| Mean latency (ms) | 2.291 | 10.752 | 8.161 | 4.843 |
+| Median latency (ms) | 2.291 | 10.744 | 7.218 | 2.269 |
+| P95 latency (ms) | 2.297 | 10.841 | 11.040 | 12.452 |
+| Maximum latency (ms) | 2.372 | 10.964 | 11.210 | 12.623 |
+| Mean inference cycles | 412,396 | 1,935,428 | 1,468,975 | 871,816 |
+
+![Accuracy versus latency](figures/accuracy_latency.svg)
+
+Inference cycle reduction is calculated as one minus the ratio of adaptive to standalone mean cycles. This yields 54.95%; including the measured per-hop buffer maintenance estimate yields 51.63%. The adaptive system is 2.22 times faster on average and 4.73 times faster at the median, at a cost of 1.05 percentage points of accuracy compared with the standalone TCN. It improves accuracy by 4.27 percentage points over Gaussian-only inference.
+
+## 9. Component-level analysis
+
+| Mean cycles | Standalone TCN | Full-feature hybrid | Adaptive hybrid |
+|---|---:|---:|---:|
+| Initial features | 1,228,754 | 1,229,655 | 343,961 |
+| Router / EMA | 11,487 | 56,992 | 57,007 |
+| Deferred stage | 1 | 295 | 287,888 |
+| TCN | 687,698 | 174,650 | 175,625 |
+| Smoothing | 7,334 | 7,196 | 7,159 |
+
+![CPU cycle breakdown](figures/cpu_cycle_breakdown.svg)
+
+The Gaussian path handles 74.62% of windows with 95.96% final early-path accuracy. The remaining windows invoke the neural fallback. Combined feature-stage cycles fall by 48.58% relative to standalone TCN. Deferred extraction provides a further 40.65% reduction in total inference cycles relative to full-feature hybrid routing.
+
+## 10. Equivalence and latency distribution
+
+Matching records by file and sequence gives 5,011 identical final predictions and 5,011 identical margins between the hybrid modes. No window is corrected or regressed by deferring features. This verifies output equivalence for the recorded workload, not bitwise equality of all intermediate tensors or general equivalence for every possible input.
+
+![Latency distribution](figures/latency_cdf.svg)
+
+The adaptive path improves average latency but raises P95 latency to 12.452 ms because fallback windows require both routing and additional computation. The observed maximum is below the one-second hop, but this is not a formal worst-case execution-time guarantee.
+
+## 11. Class-level performance and principal weakness
+
+![Confusion matrix](figures/confusion_matrix.svg)
+
+The clearest class-level weakness is sitting versus standing: **117 of 388 true sitting windows (30.15%) are predicted as standing**. This percentage is computed using the true sitting class as the denominator. Both activities can exhibit low motion and similar short-window statistics; sensor orientation and temporal smoothing may also contribute. These are plausible explanations, not isolated experimental findings. A targeted follow-up would compare gravity/orientation descriptors and class-specific errors before and after smoothing, then evaluate posture-sensitive features on held-out subjects. Aggregate accuracy alone hides this weakness.
+
+## 12. Memory utilization
+
+| Metric | Gaussian | Standalone TCN | Full-feature hybrid | Adaptive hybrid |
+|---|---:|---:|---:|---:|
+| Static SRAM (KiB) | 45.14 | 57.68 | 57.68 | 57.68 |
+| Linked flash (KiB) | 25.23 | 189.75 | 194.21 | 194.23 |
+
+The combined classifier storage is 57.53 KiB and the reserved TFLM tensor arena is 12 KiB. The arena is included in static SRAM, not added to it again. Linked firmware flash includes code and supporting runtime components, not just model weights. Static SRAM is not a measurement of peak dynamic stack usage.
+
+## 13. Scope and limitations
+
+The results are physical-MCU replay measurements on validation subjects. Reserved-subject testing, threshold sensitivity, live sensor acquisition, physical energy measurement and peak stack verification are outside the completed benchmark. The FreeRTOS Gaussian recording contains fewer windows than the four matched bare-metal recordings and is retained separately without comparative claims. The selected threshold is 41; no completed threshold sweep is claimed. Energy savings require synchronized voltage/current measurements rather than extrapolation from CPU cycles.
+
+## 14. Reproduction and references
+
+Run `python scripts/bench.py` and `python scripts/compare_hybrids.py` from the repository root to reproduce the recorded benchmark summaries. See [README](README.md) for native tests and [STM32 setup](README-STM32.md) for hardware replay. The archived model manifest contains historical development status fields; the recorded hardware CSVs are the evidence for the later MCU validation.
+
+[1] A. Reiss and D. Stricker, PAMAP2 Physical Activity Monitoring Dataset, UCI Machine Learning Repository, 2012. DOI: 10.24432/C5NW2H.
+
+[2] S. Teerapittayanon, B. McDanel and H. T. Kung, BranchyNet: Fast Inference via Early Exiting from Deep Neural Networks, ICPR, 2016. Related early-exit approach.
+
+[3] F. J. Ordóñez and D. Roggen, Deep Convolutional and LSTM Recurrent Neural Networks for Multimodal Wearable Activity Recognition, Sensors, 2016. Related wearable recognition work.
+
+[4] J. Lin et al., MCUNet: Tiny Deep Learning on IoT Devices, NeurIPS, 2020. Related resource-constrained inference work.

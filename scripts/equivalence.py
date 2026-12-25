@@ -23,5 +23,5 @@ if __name__=='__main__':
     prior=v*(.9*prior+.1/12);prior/=prior.sum();pred.append(prior.argmax())
    assert len(rows)==5011
    stats[seed]=dict(accuracy=(rows['label']==y).mean(),macro_f1=f1_score(y,rows['label'],average='macro'),windows=len(y),arena=run.stderr.decode().strip(),routing_mismatches=int(np.sum((rows['margin']<41)!=ref['fallback'])),raw_label_mismatches=int(np.sum(rows['p'].argmax(1)!=ref['prob'].argmax(1))),filtered_disagreements=np.flatnonzero(rows['label']!=pred).tolist(),max_probability_difference=float(abs(rows['p']-ref['prob']).max()))
-   np.savez_compressed(f'predictions_{seed}.npz',rows=rows,truth=y)
- Path('standalone-results.json').write_text(json.dumps(stats,indent=2))
+   np.savez_compressed(f'results/predictions_{seed}.npz',rows=rows,truth=y)
+ Path('results/standalone-results.json').write_text(json.dumps(stats,indent=2))

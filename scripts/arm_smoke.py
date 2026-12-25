@@ -29,4 +29,4 @@ for seed in (17,43):
   for reset,y,x in itertools.islice(windows(),160):
    u.mem_write(sym['w'],x.astype('<f4').tobytes());labels.append(call(sym['classify'],sym['w'],0,reset,p,p+64,p+168));margins.append(struct.unpack('<i',u.mem_read(p+168,4))[0])
   out[seed]=dict(arena_used=arena,labels=labels,margins=margins)
-Path('arm-smoke.json').write_text(json.dumps(out))
+Path('results/arm-smoke.json').write_text(json.dumps(out))
