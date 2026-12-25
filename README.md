@@ -53,7 +53,7 @@ Extracting expensive features only when required provides an additional **40.65%
 
 All computational and latency measurements were obtained directly from the physical microcontroller. Electrical energy savings were not directly measured.
 
-**[Read the Full Technical Report â†’](REPORT.md)**
+**[Read the Full Technical Report at ](REPORT.md)**
 
 ## System Architecture
 
@@ -154,7 +154,7 @@ The benchmark commands analyze included hardware recordings; they do not require
 
 The adaptive system improves average latency but increases P95 latency from 10.841 to 12.452 ms. Sitting-to-standing confusion remains a weakness (117 of 388 sitting windows). Electrical energy savings have not been measured.
 
-**[Full technical report](REPORT.md)** Â· [STM32 setup](README-STM32.md) Â· [Dependencies](DEPENDENCIES.md) Â· [License](LICENSE)
+**[Full technical report](REPORT.md)** |· [STM32 setup](README-STM32.md) |· [Dependencies](DEPENDENCIES.md) |· [License](LICENSE)
 
 ## Author
 
