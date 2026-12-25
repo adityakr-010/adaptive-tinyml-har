@@ -1,4 +1,4 @@
-# Resource-Aware Adaptive Inference for TinyML Wearable Systems
+﻿# Resource-Aware Adaptive Inference for TinyML Wearable Systems
 
 Aditya Kumar
 
@@ -23,7 +23,7 @@ The partition is subject-independent; the final reported hardware results are va
 Each sensor site contributes 64 descriptors, of which 23 are inexpensive and 41 are deferred candidates. Across three sites this yields 192 descriptors, partitioned into 69 inexpensive and 123 expensive descriptors. Statistical and spectral features are normalized using exported preprocessing parameters. The firmware applies a signed logarithmic transform followed by standardization and clipping:
 
 ```math
-z_j=\operatorname{clip}\left(\frac{\operatorname{sign}(x_j)\log(1+|x_j|)-\mu_j}{\sigma_j},-6,6\right).
+z_j=\mathrm{clip}\left(\frac{\mathrm{sign}(x_j)\log(1+|x_j|)-\mu_j}{\sigma_j},-6,6\right).
 ```
 
 Four temporal scales are maintained with coefficients 0, 0.5, 0.85 and 0.96:
@@ -47,7 +47,7 @@ Early development explored classical classifiers and lightweight neural architec
 |---|---:|---:|
 | TCN-48 | 94.04% | 53.66 KiB |
 | Residual CNN-64 | 93.90% | 79.16 KiB |
-| Hybrid TCN-GRU-32 | 92.35% | — |
+| Hybrid TCN-GRU-32 | 92.35% | â€” |
 
 The TCN-48 was selected for its accuracy and compact footprint. Training experiments included knowledge distillation, subject-balanced training and supervised contrastive learning. The combined training configuration reached 94.28% development accuracy (94.07% macro F1); distillation alone reached 94.17%. INT8 quantization and TensorFlow Lite Micro enable deployment. Development evidence is retained under `models/evidence/`; exported models for seeds 17 and 43 are included. The final benchmark is reported separately below.
 
@@ -163,6 +163,7 @@ Run `python scripts/bench.py` and `python scripts/compare_hybrids.py` from the r
 
 [2] S. Teerapittayanon, B. McDanel and H. T. Kung, BranchyNet: Fast Inference via Early Exiting from Deep Neural Networks, ICPR, 2016. Related early-exit approach.
 
-[3] F. J. Ordóñez and D. Roggen, Deep Convolutional and LSTM Recurrent Neural Networks for Multimodal Wearable Activity Recognition, Sensors, 2016. Related wearable recognition work.
+[3] F. J. OrdÃ³Ã±ez and D. Roggen, Deep Convolutional and LSTM Recurrent Neural Networks for Multimodal Wearable Activity Recognition, Sensors, 2016. Related wearable recognition work.
 
 [4] J. Lin et al., MCUNet: Tiny Deep Learning on IoT Devices, NeurIPS, 2020. Related resource-constrained inference work.
+
