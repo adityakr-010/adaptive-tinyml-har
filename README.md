@@ -55,19 +55,53 @@ All computational and latency measurements were obtained directly from the physi
 
 **[Read the Full Technical Report →](REPORT.md)**
 
-## System Architecture
+```mermaid
+flowchart TD
+    subgraph INPUT["1. Sensor Data Acquisition"]
+        A["Wrist IMU"] --> D["Circular Window Buffer"]
+        B["Chest IMU"] --> D
+        C["Ankle IMU"] --> D
+        D --> E["200 Samples · 100 Hz"]
+    end
 
-![Architecture](figures/architecture.svg)
+    subgraph FEATURES["2. Feature Processing"]
+        E --> F["69 Low-Cost Features"]
+        F --> G["Normalization and Multiscale EMA"]
+    end
 
-## Hardware Benchmark
+    subgraph INFERENCE["3. Adaptive Inference Engine"]
+        G --> H["Gaussian Prototype Classifier<br/>36 Prototypes · 12 Classes"]
+        H --> I{"Confidence Margin ≥ 41?"}
 
-| Configuration | Accuracy | Mean latency | Mean CPU cycles |
-|---|---:|---:|---:|
-| Gaussian | 88.57% | 2.291 ms | 412,396 |
-| Standalone TCN | 93.89% | 10.752 ms | 1,935,428 |
-| Full-feature hybrid | 92.84% | 8.161 ms | 1,468,975 |
-| Adaptive hybrid | **92.84%** | **4.843 ms** | **871,816** |
+        I -->|"Yes · 74.62% of Windows"| J["Early Exit<br/>Gaussian Probabilities"]
 
+        I -->|"No · 25.38% of Windows"| K["Extract 123 Additional Features"]
+        K --> L["Construct 4 × 192 Feature State"]
+        G --> L
+        L --> M["INT8 TCN-48<br/>TensorFlow Lite Micro"]
+        M --> N["Neural Network Probabilities"]
+    end
+
+    subgraph OUTPUT["4. Prediction Output"]
+        J --> O["Temporal Probability Smoothing"]
+        N --> O
+        O --> P["12-Class Activity Prediction"]
+    end
+
+    classDef input fill:#e8eef7,stroke:#64748b,color:#172033
+    classDef processing fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef early fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef fallback fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef decision fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef output fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+
+    class A,B,C,D,E input
+    class F,G,H processing
+    class I decision
+    class J early
+    class K,L,M,N fallback
+    class O,P output
+```
 ![Accuracy and latency](figures/accuracy_latency.svg)
 
 ![CPU cycle breakdown](figures/cpu_cycle_breakdown.svg)
