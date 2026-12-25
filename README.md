@@ -55,6 +55,8 @@ All computational and latency measurements were obtained directly from the physi
 
 **[Read the Full Technical Report →](REPORT.md)**
 
+## System Architecture
+
 ```mermaid
 flowchart TD
     subgraph INPUT["1. Sensor Data Acquisition"]
@@ -102,11 +104,25 @@ flowchart TD
     class K,L,M,N fallback
     class O,P output
 ```
+
+## Hardware Performance Analysis
+
+### Accuracy vs. Inference Latency
+
 ![Accuracy and latency](figures/accuracy_latency.svg)
+
+The adaptive architecture achieves 92.84% classification accuracy with a mean inference latency of 4.843 ms, delivering a 2.22× speedup over the standalone TCN while sacrificing only 1.05 percentage points of accuracy.
+
+### CPU Cycle Breakdown
 
 ![CPU cycle breakdown](figures/cpu_cycle_breakdown.svg)
 
-Deferred extraction reduces cycles by a further 40.65% compared with full-feature hybrid routing, with identical predictions and confidence margins.
+The adaptive system reduces computational demand through two complementary mechanisms:
+
+- **Confidence-based routing:** Avoids neural network execution for 74.62% of sensor windows.
+- **Deferred feature extraction:** Computes expensive signal descriptors only when neural network inference is required.
+
+Deferred feature extraction reduces CPU cycles by a further 40.65% compared with full-feature hybrid routing, preserving identical predictions and confidence margins across all 5,011 validation windows.
 
 ## How to run
 
