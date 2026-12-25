@@ -20,8 +20,8 @@ Both systems were evaluated on a physical STM32F446RE operating at 180 MHz using
 | Classification accuracy | 93.89% | 92.84% | - 1.05 percentage points |
 | Macro F1-score | 93.86% | 92.47% | - 1.39 percentage points |
 | Mean inference CPU cycles | 1,935,428 | 871,816 | **54.95% reduction** |
-| Mean inference latency | 10.752 ms | 4.843 ms | **2.22Ã— faster** |
-| Median inference latency | 10.744 ms | 2.269 ms | **4.73Ã— faster** |
+| Mean inference latency | 10.752 ms | 4.843 ms | **2.22x— faster** |
+| Median inference latency | 10.744 ms | 2.269 ms | **4.73x— faster** |
 | Mean feature extraction cycles | 1,228,755 | 631,849 | **48.58% reduction** |
 | Neural network execution frequency | 100% | 25.38% | **74.62% reduction** |
 | P95 inference latency | 10.841 ms | 12.452 ms | 14.86% increase |
