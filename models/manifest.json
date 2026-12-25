@@ -1,0 +1,76 @@
+{
+  "configuration": "23_current_only_41",
+  "seeds": [
+    17,
+    43
+  ],
+  "architecture": "tcn_v2_48",
+  "sampling_hz": 100,
+  "window_seconds": 2,
+  "hop_seconds": 1,
+  "full_features_per_site": 64,
+  "cheap_features_per_site": 23,
+  "cheap_gaussian_input": "mean of EMA scales 0 and 0.5",
+  "fallback": "cheap four EMA states; expensive current features repeated across all four input rows",
+  "routing": "fallback iff quantized score margin < 41",
+  "label_codes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    12,
+    13,
+    16,
+    17,
+    24
+  ],
+  "training_subjects": [
+    101,
+    103,
+    104,
+    106,
+    109
+  ],
+  "validation_subjects": [
+    105,
+    107
+  ],
+  "test_subjects": [
+    102,
+    108
+  ],
+  "original_validation_gate_passed": false,
+  "selected_by_user": true,
+  "hardware_verified": false,
+  "files": [
+    {
+      "kind": "full_tcn",
+      "seed": 17,
+      "tflite_bytes": 54952
+    },
+    {
+      "kind": "adaptive_fallback",
+      "seed": 17,
+      "tflite_bytes": 54952
+    },
+    {
+      "kind": "full_tcn",
+      "seed": 43,
+      "tflite_bytes": 54952
+    },
+    {
+      "kind": "adaptive_fallback",
+      "seed": 43,
+      "tflite_bytes": 54952
+    }
+  ],
+  "source_excerpts_unavailable": [
+    "AdvancedStudent"
+  ],
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "tensorflow": "2.21.0",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+}

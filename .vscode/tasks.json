@@ -1,0 +1,64 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build all STM32 firmware variants",
+      "type": "shell",
+      "command": "bash build.sh",
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash Nucleo F446RE (adaptive seed 17, mode 3)",
+      "type": "process",
+      "command": "openocd",
+      "args": [
+        "-f", "interface/stlink.cfg",
+        "-f", "target/stm32f4x.cfg",
+        "-c", "program build/bare-17-3/fw.elf verify reset exit"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash Nucleo F446RE (Gaussian-only seed 17, mode 0)",
+      "type": "process",
+      "command": "openocd",
+      "args": [
+        "-f", "interface/stlink.cfg",
+        "-f", "target/stm32f4x.cfg",
+        "-c", "program build/bare-17-0/fw.elf verify reset exit"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash Nucleo F446RE (Full TCN seed 17, mode 1)",
+      "type": "process",
+      "command": "openocd",
+      "args": [
+        "-f", "interface/stlink.cfg",
+        "-f", "target/stm32f4x.cfg",
+        "-c", "program build/bare-17-1/fw.elf verify reset exit"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Replay sample on STM32",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "stream.py",
+        "--port",
+        "${input:serialPort}",
+        "--realtime"
+      ],
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "serialPort",
+      "type": "promptString",
+      "description": "ST-LINK Virtual COM port",
+      "default": "COM4"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "17": {
+    "windows": 5011,
+    "accuracy": 0.9281580522849731,
+    "fallback": 1272,
+    "route_mismatches": 0,
+    "unfiltered_class_mismatches": 0,
+    "max_probability_difference": 0.02500152587890625
+  },
+  "43": {
+    "windows": 5011,
+    "accuracy": 0.9329475154659749,
+    "fallback": 1272,
+    "route_mismatches": 0,
+    "unfiltered_class_mismatches": 0,
+    "max_probability_difference": 0.029576599597930908
+  }
+}

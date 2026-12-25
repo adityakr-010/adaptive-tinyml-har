@@ -1,0 +1,2154 @@
+[
+  {
+    "tag": "gru_v2_32_subject_balanced_s17",
+    "architecture": "gru_v2_32",
+    "config": {
+      "name": "gru_v2_32",
+      "kind": "gru",
+      "width": 32,
+      "dropout": 0.3
+    },
+    "method": "subject_balanced",
+    "seed": 17,
+    "parameters": 13964,
+    "estimated_macs": 50560,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 36.25846647199978,
+    "best_epoch": 20,
+    "float_validation": {
+      "accuracy": 0.9425264418279784,
+      "macro_f1": 0.9424791535363859,
+      "worst_person": 0.9371069182389937,
+      "per_person": {
+        "105": 0.9371069182389937,
+        "107": 0.9488734835355286
+      }
+    },
+    "model_bytes": 55664,
+    "host_us_per_window": 34.27469566946499,
+    "ops": [
+      "ADD",
+      "FILL",
+      "FULLY_CONNECTED",
+      "LOGISTIC",
+      "MUL",
+      "PACK",
+      "SHAPE",
+      "SPLIT",
+      "STRIDED_SLICE",
+      "SUB",
+      "TANH",
+      "TRANSPOSE",
+      "UNPACK"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9421273198962283,
+      "macro_f1": 0.9421346649111855,
+      "worst_person": 0.9356270810210877,
+      "per_person": {
+        "105": 0.9356270810210877,
+        "107": 0.949740034662045
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.938734783476352,
+      "macro_f1": 0.9385498763230227,
+      "worst_person": 0.9337772844987051,
+      "per_person": {
+        "105": 0.9337772844987051,
+        "107": 0.9445407279029463
+      }
+    },
+    "combined_storage_bytes": 64524,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.00039912193175006827,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "gru_v2_32_subject_balanced_s43",
+    "architecture": "gru_v2_32",
+    "config": {
+      "name": "gru_v2_32",
+      "kind": "gru",
+      "width": 32,
+      "dropout": 0.3
+    },
+    "method": "subject_balanced",
+    "seed": 43,
+    "parameters": 13964,
+    "estimated_macs": 50560,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 28.7909097390002,
+    "best_epoch": 9,
+    "float_validation": {
+      "accuracy": 0.9219716623428458,
+      "macro_f1": 0.9251797418063741,
+      "worst_person": 0.8875323714391417,
+      "per_person": {
+        "105": 0.8875323714391417,
+        "107": 0.9623050259965338
+      }
+    },
+    "model_bytes": 55664,
+    "host_us_per_window": 33.33996008793311,
+    "ops": [
+      "ADD",
+      "FILL",
+      "FULLY_CONNECTED",
+      "LOGISTIC",
+      "MUL",
+      "PACK",
+      "SHAPE",
+      "SPLIT",
+      "STRIDED_SLICE",
+      "SUB",
+      "TANH",
+      "TRANSPOSE",
+      "UNPACK"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9219716623428458,
+      "macro_f1": 0.9253330059989922,
+      "worst_person": 0.8871624121346652,
+      "per_person": {
+        "105": 0.8871624121346652,
+        "107": 0.962738301559792
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9165835162642187,
+      "macro_f1": 0.920273433617504,
+      "worst_person": 0.8871624121346652,
+      "per_person": {
+        "105": 0.8871624121346652,
+        "107": 0.9510398613518197
+      }
+    },
+    "combined_storage_bytes": 64524,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "gru_v2_32_contrastive_s17",
+    "architecture": "gru_v2_32",
+    "config": {
+      "name": "gru_v2_32",
+      "kind": "gru",
+      "width": 32,
+      "dropout": 0.3
+    },
+    "method": "contrastive",
+    "seed": 17,
+    "parameters": 13964,
+    "estimated_macs": 50560,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 43.575974266999765,
+    "best_epoch": 12,
+    "float_validation": {
+      "accuracy": 0.9315505887048493,
+      "macro_f1": 0.9329652839731093,
+      "worst_person": 0.9163891971883092,
+      "per_person": {
+        "105": 0.9163891971883092,
+        "107": 0.9493067590987868
+      }
+    },
+    "model_bytes": 55664,
+    "host_us_per_window": 33.523701656386,
+    "ops": [
+      "ADD",
+      "FILL",
+      "FULLY_CONNECTED",
+      "LOGISTIC",
+      "MUL",
+      "PACK",
+      "SHAPE",
+      "SPLIT",
+      "STRIDED_SLICE",
+      "SUB",
+      "TANH",
+      "TRANSPOSE",
+      "UNPACK"
+    ],
+    "int8_validation": {
+      "accuracy": 0.930752344841349,
+      "macro_f1": 0.932422557249076,
+      "worst_person": 0.9145394006659268,
+      "per_person": {
+        "105": 0.9145394006659268,
+        "107": 0.949740034662045
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9277589303532229,
+      "macro_f1": 0.9286945358653687,
+      "worst_person": 0.9112097669256382,
+      "per_person": {
+        "105": 0.9112097669256382,
+        "107": 0.9471403812824957
+      }
+    },
+    "combined_storage_bytes": 64524,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0007982438635002476,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "gru_v2_32_contrastive_s43",
+    "architecture": "gru_v2_32",
+    "config": {
+      "name": "gru_v2_32",
+      "kind": "gru",
+      "width": 32,
+      "dropout": 0.3
+    },
+    "method": "contrastive",
+    "seed": 43,
+    "parameters": 13964,
+    "estimated_macs": 50560,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 39.2483433160005,
+    "best_epoch": 10,
+    "float_validation": {
+      "accuracy": 0.9175813210935941,
+      "macro_f1": 0.9206851000816688,
+      "worst_person": 0.8819829818719941,
+      "per_person": {
+        "105": 0.8819829818719941,
+        "107": 0.9592720970537262
+      }
+    },
+    "model_bytes": 55664,
+    "host_us_per_window": 33.18004689679493,
+    "ops": [
+      "ADD",
+      "FILL",
+      "FULLY_CONNECTED",
+      "LOGISTIC",
+      "MUL",
+      "PACK",
+      "SHAPE",
+      "SPLIT",
+      "STRIDED_SLICE",
+      "SUB",
+      "TANH",
+      "TRANSPOSE",
+      "UNPACK"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9177808820594692,
+      "macro_f1": 0.9209238879846423,
+      "worst_person": 0.8823529411764706,
+      "per_person": {
+        "105": 0.8823529411764706,
+        "107": 0.9592720970537262
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9163839552983436,
+      "macro_f1": 0.9186098997534718,
+      "worst_person": 0.8834628190899001,
+      "per_person": {
+        "105": 0.8834628190899001,
+        "107": 0.9549393414211439
+      }
+    },
+    "combined_storage_bytes": 64524,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": -0.00019956096587503414,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "gru_v2_32_distillation_s17",
+    "architecture": "gru_v2_32",
+    "config": {
+      "name": "gru_v2_32",
+      "kind": "gru",
+      "width": 32,
+      "dropout": 0.3
+    },
+    "method": "distillation",
+    "seed": 17,
+    "parameters": 13964,
+    "estimated_macs": 50560,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 40.69326342899967,
+    "best_epoch": 31,
+    "float_validation": {
+      "accuracy": 0.9429255637597286,
+      "macro_f1": 0.9418963042182518,
+      "worst_person": 0.9308176100628931,
+      "per_person": {
+        "105": 0.9308176100628931,
+        "107": 0.957105719237435
+      }
+    },
+    "model_bytes": 55664,
+    "host_us_per_window": 33.06936399919451,
+    "ops": [
+      "ADD",
+      "FILL",
+      "FULLY_CONNECTED",
+      "LOGISTIC",
+      "MUL",
+      "PACK",
+      "SHAPE",
+      "SPLIT",
+      "STRIDED_SLICE",
+      "SUB",
+      "TANH",
+      "TRANSPOSE",
+      "UNPACK"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9421273198962283,
+      "macro_f1": 0.941357195112465,
+      "worst_person": 0.9289678135405105,
+      "per_person": {
+        "105": 0.9289678135405105,
+        "107": 0.9575389948006933
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9427260027938535,
+      "macro_f1": 0.9414854915578567,
+      "worst_person": 0.9308176100628931,
+      "per_person": {
+        "105": 0.9308176100628931,
+        "107": 0.9566724436741768
+      }
+    },
+    "combined_storage_bytes": 64524,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0007982438635002476,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "gru_v2_32_distillation_s43",
+    "architecture": "gru_v2_32",
+    "config": {
+      "name": "gru_v2_32",
+      "kind": "gru",
+      "width": 32,
+      "dropout": 0.3
+    },
+    "method": "distillation",
+    "seed": 43,
+    "parameters": 13964,
+    "estimated_macs": 50560,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 37.97905412700038,
+    "best_epoch": 20,
+    "float_validation": {
+      "accuracy": 0.9393334663739773,
+      "macro_f1": 0.938579019932797,
+      "worst_person": 0.9167591564927858,
+      "per_person": {
+        "105": 0.9167591564927858,
+        "107": 0.9657712305025996
+      }
+    },
+    "model_bytes": 55664,
+    "host_us_per_window": 38.71026561560117,
+    "ops": [
+      "ADD",
+      "FILL",
+      "FULLY_CONNECTED",
+      "LOGISTIC",
+      "MUL",
+      "PACK",
+      "SHAPE",
+      "SPLIT",
+      "STRIDED_SLICE",
+      "SUB",
+      "TANH",
+      "TRANSPOSE",
+      "UNPACK"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9381361005787268,
+      "macro_f1": 0.93752349565196,
+      "worst_person": 0.9149093599704032,
+      "per_person": {
+        "105": 0.9149093599704032,
+        "107": 0.9653379549393414
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9399321492716025,
+      "macro_f1": 0.9405228134496798,
+      "worst_person": 0.9174990751017388,
+      "per_person": {
+        "105": 0.9174990751017388,
+        "107": 0.9662045060658578
+      }
+    },
+    "combined_storage_bytes": 64524,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0011973657952505379,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "gru_v2_32_combined_s17",
+    "architecture": "gru_v2_32",
+    "config": {
+      "name": "gru_v2_32",
+      "kind": "gru",
+      "width": 32,
+      "dropout": 0.3
+    },
+    "method": "combined",
+    "seed": 17,
+    "parameters": 13964,
+    "estimated_macs": 50560,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 47.73261728500074,
+    "best_epoch": 18,
+    "float_validation": {
+      "accuracy": 0.9341448812612253,
+      "macro_f1": 0.935124186152743,
+      "worst_person": 0.9171291157972623,
+      "per_person": {
+        "105": 0.9171291157972623,
+        "107": 0.9540727902946274
+      }
+    },
+    "model_bytes": 55664,
+    "host_us_per_window": 34.1256495707797,
+    "ops": [
+      "ADD",
+      "FILL",
+      "FULLY_CONNECTED",
+      "LOGISTIC",
+      "MUL",
+      "PACK",
+      "SHAPE",
+      "SPLIT",
+      "STRIDED_SLICE",
+      "SUB",
+      "TANH",
+      "TRANSPOSE",
+      "UNPACK"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9335461983636001,
+      "macro_f1": 0.9345813486398437,
+      "worst_person": 0.9163891971883092,
+      "per_person": {
+        "105": 0.9163891971883092,
+        "107": 0.9536395147313691
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9321492716024745,
+      "macro_f1": 0.9323119527712724,
+      "worst_person": 0.9149093599704032,
+      "per_person": {
+        "105": 0.9149093599704032,
+        "107": 0.9523396880415944
+      }
+    },
+    "combined_storage_bytes": 64524,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0005986828976252134,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "gru_v2_32_combined_s43",
+    "architecture": "gru_v2_32",
+    "config": {
+      "name": "gru_v2_32",
+      "kind": "gru",
+      "width": 32,
+      "dropout": 0.3
+    },
+    "method": "combined",
+    "seed": 43,
+    "parameters": 13964,
+    "estimated_macs": 50560,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 40.97623440499956,
+    "best_epoch": 12,
+    "float_validation": {
+      "accuracy": 0.9245659548992217,
+      "macro_f1": 0.9268163045285132,
+      "worst_person": 0.8904920458749538,
+      "per_person": {
+        "105": 0.8904920458749538,
+        "107": 0.9644714038128249
+      }
+    },
+    "model_bytes": 55664,
+    "host_us_per_window": 33.60146038731415,
+    "ops": [
+      "ADD",
+      "FILL",
+      "FULLY_CONNECTED",
+      "LOGISTIC",
+      "MUL",
+      "PACK",
+      "SHAPE",
+      "SPLIT",
+      "STRIDED_SLICE",
+      "SUB",
+      "TANH",
+      "TRANSPOSE",
+      "UNPACK"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9247655158650968,
+      "macro_f1": 0.9270434487322565,
+      "worst_person": 0.8912319644839067,
+      "per_person": {
+        "105": 0.8912319644839067,
+        "107": 0.9640381282495667
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9235681500698464,
+      "macro_f1": 0.926563837488881,
+      "worst_person": 0.8904920458749538,
+      "per_person": {
+        "105": 0.8904920458749538,
+        "107": 0.9623050259965338
+      }
+    },
+    "combined_storage_bytes": 64524,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": -0.00019956096587514516,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "tcn_v2_48_subject_balanced_s17",
+    "architecture": "tcn_v2_48",
+    "config": {
+      "name": "tcn_v2_48",
+      "kind": "tcn",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "subject_balanced",
+    "seed": 17,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 33.55503403900002,
+    "best_epoch": 9,
+    "float_validation": {
+      "accuracy": 0.9309519058072241,
+      "macro_f1": 0.93137968253826,
+      "worst_person": 0.9174990751017388,
+      "per_person": {
+        "105": 0.9174990751017388,
+        "107": 0.9467071057192374
+      }
+    },
+    "model_bytes": 54952,
+    "host_us_per_window": 34.5221468769565,
+    "ops": [
+      "ADD",
+      "BATCH_TO_SPACE_ND",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "MUL",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "SPACE_TO_BATCH_ND",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9301536619437238,
+      "macro_f1": 0.9306714681344768,
+      "worst_person": 0.9167591564927858,
+      "per_person": {
+        "105": 0.9167591564927858,
+        "107": 0.945840554592721
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9299541009778487,
+      "macro_f1": 0.9304845440088173,
+      "worst_person": 0.9123196448390677,
+      "per_person": {
+        "105": 0.9123196448390677,
+        "107": 0.9506065857885615
+      }
+    },
+    "combined_storage_bytes": 63812,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0007982438635002476,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "tcn_v2_48_subject_balanced_s43",
+    "architecture": "tcn_v2_48",
+    "config": {
+      "name": "tcn_v2_48",
+      "kind": "tcn",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "subject_balanced",
+    "seed": 43,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 39.029700194000725,
+    "best_epoch": 19,
+    "float_validation": {
+      "accuracy": 0.9463181001796048,
+      "macro_f1": 0.9443231397533555,
+      "worst_person": 0.9356270810210877,
+      "per_person": {
+        "105": 0.9356270810210877,
+        "107": 0.958838821490468
+      }
+    },
+    "model_bytes": 54952,
+    "host_us_per_window": 34.3025603672052,
+    "ops": [
+      "ADD",
+      "BATCH_TO_SPACE_ND",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "MUL",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "SPACE_TO_BATCH_ND",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.94651766114548,
+      "macro_f1": 0.9445245564039242,
+      "worst_person": 0.9359970403255642,
+      "per_person": {
+        "105": 0.9359970403255642,
+        "107": 0.958838821490468
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.946717222111355,
+      "macro_f1": 0.9446842989970525,
+      "worst_person": 0.9311875693673696,
+      "per_person": {
+        "105": 0.9311875693673696,
+        "107": 0.9649046793760832
+      }
+    },
+    "combined_storage_bytes": 63812,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": -0.00019956096587514516,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "tcn_v2_48_contrastive_s17",
+    "architecture": "tcn_v2_48",
+    "config": {
+      "name": "tcn_v2_48",
+      "kind": "tcn",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "contrastive",
+    "seed": 17,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 52.35200485099995,
+    "best_epoch": 22,
+    "float_validation": {
+      "accuracy": 0.9209738575134704,
+      "macro_f1": 0.9235511910297811,
+      "worst_person": 0.9064002959674435,
+      "per_person": {
+        "105": 0.9064002959674435,
+        "107": 0.9380415944540728
+      }
+    },
+    "model_bytes": 54952,
+    "host_us_per_window": 33.430095789223365,
+    "ops": [
+      "ADD",
+      "BATCH_TO_SPACE_ND",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "MUL",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "SPACE_TO_BATCH_ND",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9209738575134704,
+      "macro_f1": 0.9236751814068628,
+      "worst_person": 0.9078801331853497,
+      "per_person": {
+        "105": 0.9078801331853497,
+        "107": 0.9363084922010398
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.925164637796847,
+      "macro_f1": 0.9271602869889057,
+      "worst_person": 0.9089900110987791,
+      "per_person": {
+        "105": 0.9089900110987791,
+        "107": 0.9441074523396881
+      }
+    },
+    "combined_storage_bytes": 63812,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "tcn_v2_48_contrastive_s43",
+    "architecture": "tcn_v2_48",
+    "config": {
+      "name": "tcn_v2_48",
+      "kind": "tcn",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "contrastive",
+    "seed": 43,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 41.494791771000564,
+    "best_epoch": 7,
+    "float_validation": {
+      "accuracy": 0.946717222111355,
+      "macro_f1": 0.9423631848018924,
+      "worst_person": 0.9359970403255642,
+      "per_person": {
+        "105": 0.9359970403255642,
+        "107": 0.9592720970537262
+      }
+    },
+    "model_bytes": 54952,
+    "host_us_per_window": 33.4464659749352,
+    "ops": [
+      "ADD",
+      "BATCH_TO_SPACE_ND",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "MUL",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "SPACE_TO_BATCH_ND",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.946717222111355,
+      "macro_f1": 0.9421841745127834,
+      "worst_person": 0.9367369589345172,
+      "per_person": {
+        "105": 0.9367369589345172,
+        "107": 0.9584055459272097
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9429255637597286,
+      "macro_f1": 0.9391287698226454,
+      "worst_person": 0.9267480577136515,
+      "per_person": {
+        "105": 0.9267480577136515,
+        "107": 0.9618717504332756
+      }
+    },
+    "combined_storage_bytes": 63812,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "tcn_v2_48_distillation_s17",
+    "architecture": "tcn_v2_48",
+    "config": {
+      "name": "tcn_v2_48",
+      "kind": "tcn",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "distillation",
+    "seed": 17,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 43.77743284299959,
+    "best_epoch": 26,
+    "float_validation": {
+      "accuracy": 0.9347435641588505,
+      "macro_f1": 0.9339765217729337,
+      "worst_person": 0.9223085460599334,
+      "per_person": {
+        "105": 0.9223085460599334,
+        "107": 0.9493067590987868
+      }
+    },
+    "model_bytes": 54952,
+    "host_us_per_window": 39.80138315702609,
+    "ops": [
+      "ADD",
+      "BATCH_TO_SPACE_ND",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "MUL",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "SPACE_TO_BATCH_ND",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9351426860906007,
+      "macro_f1": 0.9345894396237552,
+      "worst_person": 0.9226785053644099,
+      "per_person": {
+        "105": 0.9226785053644099,
+        "107": 0.949740034662045
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9343444422271003,
+      "macro_f1": 0.9337734714820766,
+      "worst_person": 0.9182389937106918,
+      "per_person": {
+        "105": 0.9182389937106918,
+        "107": 0.9532062391681109
+      }
+    },
+    "combined_storage_bytes": 63812,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": -0.0003991219317501793,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "tcn_v2_48_distillation_s43",
+    "architecture": "tcn_v2_48",
+    "config": {
+      "name": "tcn_v2_48",
+      "kind": "tcn",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "distillation",
+    "seed": 43,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 31.63052198100013,
+    "best_epoch": 5,
+    "float_validation": {
+      "accuracy": 0.9483137098383556,
+      "macro_f1": 0.9448995418687084,
+      "worst_person": 0.9462738301559792,
+      "per_person": {
+        "105": 0.9500554938956715,
+        "107": 0.9462738301559792
+      }
+    },
+    "model_bytes": 54952,
+    "host_us_per_window": 34.088947315926355,
+    "ops": [
+      "ADD",
+      "BATCH_TO_SPACE_ND",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "MUL",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "SPACE_TO_BATCH_ND",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9483137098383556,
+      "macro_f1": 0.9449677882499361,
+      "worst_person": 0.945840554592721,
+      "per_person": {
+        "105": 0.9504254532001479,
+        "107": 0.945840554592721
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9415286369986031,
+      "macro_f1": 0.9372729740214036,
+      "worst_person": 0.9330373658897522,
+      "per_person": {
+        "105": 0.9330373658897522,
+        "107": 0.951473136915078
+      }
+    },
+    "combined_storage_bytes": 63812,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "tcn_v2_48_combined_s17",
+    "architecture": "tcn_v2_48",
+    "config": {
+      "name": "tcn_v2_48",
+      "kind": "tcn",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "combined",
+    "seed": 17,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 43.27683502399941,
+    "best_epoch": 9,
+    "float_validation": {
+      "accuracy": 0.938734783476352,
+      "macro_f1": 0.9384744759595303,
+      "worst_person": 0.9260081391046985,
+      "per_person": {
+        "105": 0.9260081391046985,
+        "107": 0.9536395147313691
+      }
+    },
+    "model_bytes": 54952,
+    "host_us_per_window": 33.502233685897366,
+    "ops": [
+      "ADD",
+      "BATCH_TO_SPACE_ND",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "MUL",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "SPACE_TO_BATCH_ND",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9389343444422271,
+      "macro_f1": 0.9385142740036376,
+      "worst_person": 0.9267480577136515,
+      "per_person": {
+        "105": 0.9267480577136515,
+        "107": 0.9532062391681109
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9403312712033526,
+      "macro_f1": 0.9399708918741156,
+      "worst_person": 0.9237883832778394,
+      "per_person": {
+        "105": 0.9237883832778394,
+        "107": 0.9597053726169844
+      }
+    },
+    "combined_storage_bytes": 63812,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": -0.00019956096587514516,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "tcn_v2_48_combined_s43",
+    "architecture": "tcn_v2_48",
+    "config": {
+      "name": "tcn_v2_48",
+      "kind": "tcn",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "combined",
+    "seed": 43,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 42.844120906999706,
+    "best_epoch": 9,
+    "float_validation": {
+      "accuracy": 0.9475154659748554,
+      "macro_f1": 0.9437761719898817,
+      "worst_person": 0.9441361450240473,
+      "per_person": {
+        "105": 0.9441361450240473,
+        "107": 0.951473136915078
+      }
+    },
+    "model_bytes": 54952,
+    "host_us_per_window": 33.87417401712001,
+    "ops": [
+      "ADD",
+      "BATCH_TO_SPACE_ND",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "MUL",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "SPACE_TO_BATCH_ND",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.946717222111355,
+      "macro_f1": 0.9428267586986266,
+      "worst_person": 0.9441361450240473,
+      "per_person": {
+        "105": 0.9441361450240473,
+        "107": 0.949740034662045
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9459189782478548,
+      "macro_f1": 0.9416912949370779,
+      "worst_person": 0.9371069182389937,
+      "per_person": {
+        "105": 0.9371069182389937,
+        "107": 0.9562391681109186
+      }
+    },
+    "combined_storage_bytes": 63812,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0007982438635003586,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_48_subject_balanced_s17",
+    "architecture": "res_v2_48",
+    "config": {
+      "name": "res_v2_48",
+      "kind": "res",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "subject_balanced",
+    "seed": 17,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 46.79541424099989,
+    "best_epoch": 34,
+    "float_validation": {
+      "accuracy": 0.9309519058072241,
+      "macro_f1": 0.9315676698612766,
+      "worst_person": 0.9137994820569737,
+      "per_person": {
+        "105": 0.9137994820569737,
+        "107": 0.9510398613518197
+      }
+    },
+    "model_bytes": 53480,
+    "host_us_per_window": 32.64795170620991,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9301536619437238,
+      "macro_f1": 0.9309849786357002,
+      "worst_person": 0.9119496855345912,
+      "per_person": {
+        "105": 0.9119496855345912,
+        "107": 0.951473136915078
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.930752344841349,
+      "macro_f1": 0.9322164960254727,
+      "worst_person": 0.9104698483166852,
+      "per_person": {
+        "105": 0.9104698483166852,
+        "107": 0.9545060658578857
+      }
+    },
+    "combined_storage_bytes": 62340,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0007982438635002476,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_48_subject_balanced_s43",
+    "architecture": "res_v2_48",
+    "config": {
+      "name": "res_v2_48",
+      "kind": "res",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "subject_balanced",
+    "seed": 43,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 44.22491144000014,
+    "best_epoch": 29,
+    "float_validation": {
+      "accuracy": 0.9449211734184794,
+      "macro_f1": 0.940758767592842,
+      "worst_person": 0.9389567147613762,
+      "per_person": {
+        "105": 0.9389567147613762,
+        "107": 0.9519064124783362
+      }
+    },
+    "model_bytes": 53480,
+    "host_us_per_window": 32.54661644378361,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.944122929554979,
+      "macro_f1": 0.9399823545537407,
+      "worst_person": 0.9367369589345172,
+      "per_person": {
+        "105": 0.9367369589345172,
+        "107": 0.9527729636048526
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9429255637597286,
+      "macro_f1": 0.9395955385794633,
+      "worst_person": 0.9304476507584166,
+      "per_person": {
+        "105": 0.9304476507584166,
+        "107": 0.9575389948006933
+      }
+    },
+    "combined_storage_bytes": 62340,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0007982438635003586,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_48_contrastive_s17",
+    "architecture": "res_v2_48",
+    "config": {
+      "name": "res_v2_48",
+      "kind": "res",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "contrastive",
+    "seed": 17,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 41.50829757700012,
+    "best_epoch": 9,
+    "float_validation": {
+      "accuracy": 0.9219716623428458,
+      "macro_f1": 0.9239853833263559,
+      "worst_person": 0.9089900110987791,
+      "per_person": {
+        "105": 0.9089900110987791,
+        "107": 0.9371750433275563
+      }
+    },
+    "model_bytes": 53480,
+    "host_us_per_window": 35.31636200361192,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9223707842745958,
+      "macro_f1": 0.9243793566908943,
+      "worst_person": 0.9097299297077321,
+      "per_person": {
+        "105": 0.9097299297077321,
+        "107": 0.9371750433275563
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.919976052684095,
+      "macro_f1": 0.9211321618846057,
+      "worst_person": 0.904550499445061,
+      "per_person": {
+        "105": 0.904550499445061,
+        "107": 0.9380415944540728
+      }
+    },
+    "combined_storage_bytes": 62340,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": -0.00039912193175006827,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_48_contrastive_s43",
+    "architecture": "res_v2_48",
+    "config": {
+      "name": "res_v2_48",
+      "kind": "res",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "contrastive",
+    "seed": 43,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 44.31003784400036,
+    "best_epoch": 13,
+    "float_validation": {
+      "accuracy": 0.9305527838754739,
+      "macro_f1": 0.927640131099931,
+      "worst_person": 0.9137994820569737,
+      "per_person": {
+        "105": 0.9137994820569737,
+        "107": 0.9501733102253033
+      }
+    },
+    "model_bytes": 53480,
+    "host_us_per_window": 33.21723288775884,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.930752344841349,
+      "macro_f1": 0.927825774848066,
+      "worst_person": 0.9141694413614503,
+      "per_person": {
+        "105": 0.9141694413614503,
+        "107": 0.9501733102253033
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9345440031929755,
+      "macro_f1": 0.9320475897827042,
+      "worst_person": 0.9174990751017388,
+      "per_person": {
+        "105": 0.9174990751017388,
+        "107": 0.9545060658578857
+      }
+    },
+    "combined_storage_bytes": 62340,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": -0.00019956096587514516,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_48_distillation_s17",
+    "architecture": "res_v2_48",
+    "config": {
+      "name": "res_v2_48",
+      "kind": "res",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "distillation",
+    "seed": 17,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 39.47867677500017,
+    "best_epoch": 20,
+    "float_validation": {
+      "accuracy": 0.9383356615446019,
+      "macro_f1": 0.9378210111981419,
+      "worst_person": 0.9382167961524233,
+      "per_person": {
+        "105": 0.9382167961524233,
+        "107": 0.938474870017331
+      }
+    },
+    "model_bytes": 53480,
+    "host_us_per_window": 34.923196966595654,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9381361005787268,
+      "macro_f1": 0.9377420628886687,
+      "worst_person": 0.9374768775434702,
+      "per_person": {
+        "105": 0.9374768775434702,
+        "107": 0.9389081455805892
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9323488325683497,
+      "macro_f1": 0.9317732251744713,
+      "worst_person": 0.9278579356270811,
+      "per_person": {
+        "105": 0.9278579356270811,
+        "107": 0.9376083188908145
+      }
+    },
+    "combined_storage_bytes": 62340,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.00019956096587514516,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_48_distillation_s43",
+    "architecture": "res_v2_48",
+    "config": {
+      "name": "res_v2_48",
+      "kind": "res",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "distillation",
+    "seed": 43,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 42.16314223000063,
+    "best_epoch": 25,
+    "float_validation": {
+      "accuracy": 0.9433246856914788,
+      "macro_f1": 0.9377892540565301,
+      "worst_person": 0.9378468368479467,
+      "per_person": {
+        "105": 0.9378468368479467,
+        "107": 0.949740034662045
+      }
+    },
+    "model_bytes": 53480,
+    "host_us_per_window": 31.917469766538037,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9427260027938535,
+      "macro_f1": 0.9372612153035194,
+      "worst_person": 0.9371069182389937,
+      "per_person": {
+        "105": 0.9371069182389937,
+        "107": 0.9493067590987868
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9461185392137298,
+      "macro_f1": 0.9420640142006529,
+      "worst_person": 0.9374768775434702,
+      "per_person": {
+        "105": 0.9374768775434702,
+        "107": 0.9562391681109186
+      }
+    },
+    "combined_storage_bytes": 62340,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0005986828976252134,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_48_combined_s17",
+    "architecture": "res_v2_48",
+    "config": {
+      "name": "res_v2_48",
+      "kind": "res",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "combined",
+    "seed": 17,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 46.81874652999977,
+    "best_epoch": 18,
+    "float_validation": {
+      "accuracy": 0.9339453202953503,
+      "macro_f1": 0.934313924875938,
+      "worst_person": 0.9178690344062154,
+      "per_person": {
+        "105": 0.9178690344062154,
+        "107": 0.9527729636048526
+      }
+    },
+    "model_bytes": 53480,
+    "host_us_per_window": 33.350504091059804,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9335461983636001,
+      "macro_f1": 0.9340129257567616,
+      "worst_person": 0.9167591564927858,
+      "per_person": {
+        "105": 0.9167591564927858,
+        "107": 0.9532062391681109
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9345440031929755,
+      "macro_f1": 0.9343856082815267,
+      "worst_person": 0.9149093599704032,
+      "per_person": {
+        "105": 0.9149093599704032,
+        "107": 0.9575389948006933
+      }
+    },
+    "combined_storage_bytes": 62340,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0003991219317501793,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_48_combined_s43",
+    "architecture": "res_v2_48",
+    "config": {
+      "name": "res_v2_48",
+      "kind": "res",
+      "width": 48,
+      "dropout": 0.3
+    },
+    "method": "combined",
+    "seed": 43,
+    "parameters": 38460,
+    "estimated_macs": 120384,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 45.54675931800011,
+    "best_epoch": 15,
+    "float_validation": {
+      "accuracy": 0.9397325883057274,
+      "macro_f1": 0.9354583048634656,
+      "worst_person": 0.9393266740658528,
+      "per_person": {
+        "105": 0.9393266740658528,
+        "107": 0.9402079722703639
+      }
+    },
+    "model_bytes": 53480,
+    "host_us_per_window": 33.11701915789758,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9411295150668529,
+      "macro_f1": 0.9370388925838725,
+      "worst_person": 0.9402079722703639,
+      "per_person": {
+        "105": 0.9419163891971883,
+        "107": 0.9402079722703639
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9409299541009778,
+      "macro_f1": 0.9376738384960807,
+      "worst_person": 0.9330373658897522,
+      "per_person": {
+        "105": 0.9330373658897522,
+        "107": 0.9501733102253033
+      }
+    },
+    "combined_storage_bytes": 62340,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": -0.001396926761125572,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_64_subject_balanced_s17",
+    "architecture": "res_v2_64",
+    "config": {
+      "name": "res_v2_64",
+      "kind": "res",
+      "width": 64,
+      "dropout": 0.3
+    },
+    "method": "subject_balanced",
+    "seed": 17,
+    "parameters": 63564,
+    "estimated_macs": 197376,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 34.550587101999554,
+    "best_epoch": 12,
+    "float_validation": {
+      "accuracy": 0.941329076032728,
+      "macro_f1": 0.9411161044346327,
+      "worst_person": 0.9378468368479467,
+      "per_person": {
+        "105": 0.9378468368479467,
+        "107": 0.9454072790294628
+      }
+    },
+    "model_bytes": 81064,
+    "host_us_per_window": 37.31212911588592,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9411295150668529,
+      "macro_f1": 0.9407340344787971,
+      "worst_person": 0.9404365519792823,
+      "per_person": {
+        "105": 0.9404365519792823,
+        "107": 0.9419410745233969
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9403312712033526,
+      "macro_f1": 0.9412756207897038,
+      "worst_person": 0.9385867554568997,
+      "per_person": {
+        "105": 0.9385867554568997,
+        "107": 0.9423743500866552
+      }
+    },
+    "combined_storage_bytes": 89924,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.00019956096587503414,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_64_subject_balanced_s43",
+    "architecture": "res_v2_64",
+    "config": {
+      "name": "res_v2_64",
+      "kind": "res",
+      "width": 64,
+      "dropout": 0.3
+    },
+    "method": "subject_balanced",
+    "seed": 43,
+    "parameters": 63564,
+    "estimated_macs": 197376,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 30.679959492999842,
+    "best_epoch": 5,
+    "float_validation": {
+      "accuracy": 0.9205747355817202,
+      "macro_f1": 0.9189700480219335,
+      "worst_person": 0.9093599704032557,
+      "per_person": {
+        "105": 0.9093599704032557,
+        "107": 0.9337088388214905
+      }
+    },
+    "model_bytes": 81064,
+    "host_us_per_window": 34.88483755740129,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9223707842745958,
+      "macro_f1": 0.920592458689257,
+      "worst_person": 0.9089900110987791,
+      "per_person": {
+        "105": 0.9089900110987791,
+        "107": 0.9380415944540728
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9161843943324686,
+      "macro_f1": 0.9139306908093857,
+      "worst_person": 0.9075101738808731,
+      "per_person": {
+        "105": 0.9075101738808731,
+        "107": 0.9263431542461005
+      }
+    },
+    "combined_storage_bytes": 89924,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": -0.0017960486928756403,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_64_contrastive_s17",
+    "architecture": "res_v2_64",
+    "config": {
+      "name": "res_v2_64",
+      "kind": "res",
+      "width": 64,
+      "dropout": 0.3
+    },
+    "method": "contrastive",
+    "seed": 17,
+    "parameters": 63564,
+    "estimated_macs": 197376,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 40.33850053399965,
+    "best_epoch": 4,
+    "float_validation": {
+      "accuracy": 0.9389343444422271,
+      "macro_f1": 0.9384393049416171,
+      "worst_person": 0.9326674065852756,
+      "per_person": {
+        "105": 0.9326674065852756,
+        "107": 0.9462738301559792
+      }
+    },
+    "model_bytes": 81064,
+    "host_us_per_window": 34.826398922403996,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9391339054081022,
+      "macro_f1": 0.9386936905276825,
+      "worst_person": 0.9326674065852756,
+      "per_person": {
+        "105": 0.9326674065852756,
+        "107": 0.9467071057192374
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9345440031929755,
+      "macro_f1": 0.9333288158428791,
+      "worst_person": 0.926378098409175,
+      "per_person": {
+        "105": 0.926378098409175,
+        "107": 0.9441074523396881
+      }
+    },
+    "combined_storage_bytes": 89924,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": -0.00019956096587503414,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_64_contrastive_s43",
+    "architecture": "res_v2_64",
+    "config": {
+      "name": "res_v2_64",
+      "kind": "res",
+      "width": 64,
+      "dropout": 0.3
+    },
+    "method": "contrastive",
+    "seed": 43,
+    "parameters": 63564,
+    "estimated_macs": 197376,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 41.94941872899926,
+    "best_epoch": 10,
+    "float_validation": {
+      "accuracy": 0.9229694671722211,
+      "macro_f1": 0.9234442335030146,
+      "worst_person": 0.8975212726600074,
+      "per_person": {
+        "105": 0.8975212726600074,
+        "107": 0.9527729636048526
+      }
+    },
+    "model_bytes": 81064,
+    "host_us_per_window": 36.64172420683845,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9229694671722211,
+      "macro_f1": 0.9233688176754731,
+      "worst_person": 0.8982611912689604,
+      "per_person": {
+        "105": 0.8982611912689604,
+        "107": 0.9519064124783362
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9207742965475952,
+      "macro_f1": 0.9202120281354627,
+      "worst_person": 0.8927118017018127,
+      "per_person": {
+        "105": 0.8927118017018127,
+        "107": 0.9536395147313691
+      }
+    },
+    "combined_storage_bytes": 89924,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_64_distillation_s17",
+    "architecture": "res_v2_64",
+    "config": {
+      "name": "res_v2_64",
+      "kind": "res",
+      "width": 64,
+      "dropout": 0.3
+    },
+    "method": "distillation",
+    "seed": 17,
+    "parameters": 63564,
+    "estimated_macs": 197376,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 41.97138099299991,
+    "best_epoch": 24,
+    "float_validation": {
+      "accuracy": 0.9415286369986031,
+      "macro_f1": 0.9395561127148441,
+      "worst_person": 0.9393414211438474,
+      "per_person": {
+        "105": 0.9433962264150944,
+        "107": 0.9393414211438474
+      }
+    },
+    "model_bytes": 81064,
+    "host_us_per_window": 35.279088405493724,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9419277589303532,
+      "macro_f1": 0.9398274804038723,
+      "worst_person": 0.9393414211438474,
+      "per_person": {
+        "105": 0.9441361450240473,
+        "107": 0.9393414211438474
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9419277589303532,
+      "macro_f1": 0.9403383690683375,
+      "worst_person": 0.9374768775434702,
+      "per_person": {
+        "105": 0.9374768775434702,
+        "107": 0.9471403812824957
+      }
+    },
+    "combined_storage_bytes": 89924,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": -0.00039912193175006827,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_64_distillation_s43",
+    "architecture": "res_v2_64",
+    "config": {
+      "name": "res_v2_64",
+      "kind": "res",
+      "width": 64,
+      "dropout": 0.3
+    },
+    "method": "distillation",
+    "seed": 43,
+    "parameters": 63564,
+    "estimated_macs": 197376,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 31.239914920000047,
+    "best_epoch": 5,
+    "float_validation": {
+      "accuracy": 0.9391339054081022,
+      "macro_f1": 0.9360130431918949,
+      "worst_person": 0.9274879763226045,
+      "per_person": {
+        "105": 0.9274879763226045,
+        "107": 0.9527729636048526
+      }
+    },
+    "model_bytes": 81064,
+    "host_us_per_window": 33.36127180211369,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9385352225104769,
+      "macro_f1": 0.9355467070041911,
+      "worst_person": 0.927118017018128,
+      "per_person": {
+        "105": 0.927118017018128,
+        "107": 0.9519064124783362
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9379365396128517,
+      "macro_f1": 0.9332191136048414,
+      "worst_person": 0.927118017018128,
+      "per_person": {
+        "105": 0.927118017018128,
+        "107": 0.9506065857885615
+      }
+    },
+    "combined_storage_bytes": 89924,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.0005986828976252134,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_64_combined_s17",
+    "architecture": "res_v2_64",
+    "config": {
+      "name": "res_v2_64",
+      "kind": "res",
+      "width": 64,
+      "dropout": 0.3
+    },
+    "method": "combined",
+    "seed": 17,
+    "parameters": 63564,
+    "estimated_macs": 197376,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 40.76391924000018,
+    "best_epoch": 8,
+    "float_validation": {
+      "accuracy": 0.9395330273398523,
+      "macro_f1": 0.9372325996974554,
+      "worst_person": 0.9267480577136515,
+      "per_person": {
+        "105": 0.9267480577136515,
+        "107": 0.9545060658578857
+      }
+    },
+    "model_bytes": 81064,
+    "host_us_per_window": 35.3157994411182,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9397325883057274,
+      "macro_f1": 0.9377488095611374,
+      "worst_person": 0.9282278949315576,
+      "per_person": {
+        "105": 0.9282278949315576,
+        "107": 0.9532062391681109
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9363400518858511,
+      "macro_f1": 0.934863154268199,
+      "worst_person": 0.9215686274509803,
+      "per_person": {
+        "105": 0.9215686274509803,
+        "107": 0.9536395147313691
+      }
+    },
+    "combined_storage_bytes": 89924,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": -0.00019956096587503414,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  },
+  {
+    "tag": "res_v2_64_combined_s43",
+    "architecture": "res_v2_64",
+    "config": {
+      "name": "res_v2_64",
+      "kind": "res",
+      "width": 64,
+      "dropout": 0.3
+    },
+    "method": "combined",
+    "seed": 43,
+    "parameters": 63564,
+    "estimated_macs": 197376,
+    "largest_int8_tensor_bytes": 768,
+    "training_seconds": 51.6077932219996,
+    "best_epoch": 27,
+    "float_validation": {
+      "accuracy": 0.933346637397725,
+      "macro_f1": 0.9344013504615685,
+      "worst_person": 0.9160192378838328,
+      "per_person": {
+        "105": 0.9160192378838328,
+        "107": 0.9536395147313691
+      }
+    },
+    "model_bytes": 81064,
+    "host_us_per_window": 36.19503252840153,
+    "ops": [
+      "ADD",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "STRIDED_SLICE"
+    ],
+    "int8_validation": {
+      "accuracy": 0.9331470764318499,
+      "macro_f1": 0.9341501403411295,
+      "worst_person": 0.9160192378838328,
+      "per_person": {
+        "105": 0.9160192378838328,
+        "107": 0.9532062391681109
+      }
+    },
+    "unfiltered_validation": {
+      "accuracy": 0.9365396128517262,
+      "macro_f1": 0.9364879275369627,
+      "worst_person": 0.9145394006659268,
+      "per_person": {
+        "105": 0.9145394006659268,
+        "107": 0.9623050259965338
+      }
+    },
+    "combined_storage_bytes": 89924,
+    "storage_pass": true,
+    "tensor_screen_pass": true,
+    "quantization_accuracy_loss": 0.00019956096587514516,
+    "target_pass": false,
+    "physical_peak_ram_bytes": null,
+    "stm32f446re_latency_ms": null,
+    "esp32_latency_ms": null,
+    "energy_uj": null,
+    "tflm_verified": false
+  }
+]

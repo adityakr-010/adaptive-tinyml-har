@@ -1,0 +1,56 @@
+# Raw dataset
+/data/
+/dataset/PAMAP2_Dataset/
+
+# Generated build files
+/build/
+*.o
+*.obj
+*.so
+*.dll
+*.a
+*.su
+*.elf
+*.hex
+*.bin
+*.map
+*.exe
+
+# Generated host executables
+/host
+/replay_17
+/replay_43
+/test_window
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Backups and temporary files
+*.bak
+*.bak.*
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local environment
+.env
+
+# External dependencies
+/local-tflm/
+/deps/
+
+# Local benchmark backups
+/ORIGINAL-README.md
+
+
+# Downloaded figure archive
+/verified_github_figures.zip
+/verified_figures/
+

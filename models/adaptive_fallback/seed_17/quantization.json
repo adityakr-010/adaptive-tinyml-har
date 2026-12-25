@@ -1,0 +1,33 @@
+{
+  "input_shape": [
+    1,
+    4,
+    192
+  ],
+  "input_dtype": "<class 'numpy.int8'>",
+  "input_quantization": [
+    0.0470588244497776,
+    -1
+  ],
+  "output_shape": [
+    1,
+    12
+  ],
+  "output_dtype": "<class 'numpy.int8'>",
+  "output_quantization": [
+    0.10576671361923218,
+    -54
+  ],
+  "ops": [
+    "ADD",
+    "BATCH_TO_SPACE_ND",
+    "CONV_2D",
+    "FULLY_CONNECTED",
+    "MUL",
+    "PACK",
+    "RESHAPE",
+    "SHAPE",
+    "SPACE_TO_BATCH_ND",
+    "STRIDED_SLICE"
+  ]
+}

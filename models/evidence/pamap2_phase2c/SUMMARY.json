@@ -1,0 +1,34 @@
+{
+  "sampling_rate": 100,
+  "training_subjects": [
+    101,
+    103,
+    104,
+    106,
+    109
+  ],
+  "validation_subjects": [
+    105,
+    107
+  ],
+  "gaussian_baseline": {
+    "accuracy": 0.9257633206944722,
+    "macro_f1": 0.9258171455732006,
+    "worst_person": 0.9089900110987791,
+    "per_person": {
+      "105": 0.9089900110987791,
+      "107": 0.9454072790294628
+    }
+  },
+  "previous_best_nn_accuracy": 0.9404310516862902,
+  "student_experiments": 32,
+  "teacher_experiments": 5,
+  "teacher_method": "cross_subject_out_of_fold",
+  "successful_int8_runs": 32,
+  "winner": null,
+  "validation_gate_pass": false,
+  "adaptive_inference_implemented": false,
+  "sampling_optimisation_performed": false,
+  "test_set_evaluated_in_this_phase": false,
+  "hardware_validated": false
+}

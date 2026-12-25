@@ -1,0 +1,1 @@
+{"name": "FreeRTOS_Kernel", "version": "11.2.0", "build": {"srcDir": ".", "includeDir": "include", "flags": ["-I."]}}

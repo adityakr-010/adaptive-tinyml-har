@@ -1,0 +1,27 @@
+{
+  "17": {
+    "accuracy": 0.9283576132508481,
+    "macro_f1": 0.9246876703330034,
+    "windows": 5011,
+    "arena": "arena=8224",
+    "routing_mismatches": 0,
+    "raw_label_mismatches": 1,
+    "filtered_disagreements": [
+      711
+    ],
+    "max_probability_difference": 0.07475227117538452
+  },
+  "43": {
+    "accuracy": 0.9329475154659749,
+    "macro_f1": 0.9275067273043512,
+    "windows": 5011,
+    "arena": "arena=8224",
+    "routing_mismatches": 0,
+    "raw_label_mismatches": 0,
+    "filtered_disagreements": [
+      490,
+      3352
+    ],
+    "max_probability_difference": 0.06445086002349854
+  }
+}
